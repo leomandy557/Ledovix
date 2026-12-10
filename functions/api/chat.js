@@ -12,17 +12,20 @@
 //   Workers & Pages -> ledovix -> Settings -> Bindings -> Add -> Workers AI
 //   Binding name:  AI        (required for the primary path)
 //   Optional env var WORKERS_AI_MODEL to override the model, default:
-//   @cf/meta/llama-3.1-8b-instruct  (fast, cheap, good English quality)
+//   @cf/google/gemma-4-26b-a4b-it
 
 const DASHSCOPE_URL = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions';
-const DEFAULT_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
+const DEFAULT_MODEL = '@cf/google/gemma-4-26b-a4b-it';
+const RETIRED_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
 
 export async function onRequest({ request, env }) {
+  const configuredModel = env.WORKERS_AI_MODEL?.trim();
+  const model = !configuredModel || configuredModel === RETIRED_MODEL ? DEFAULT_MODEL : configuredModel;
   // GET = lightweight diagnostic probe (safe, no secrets returned, no AI call)
   if (request.method === 'GET') {
     return new Response(JSON.stringify({
       aiBinding: !!env.AI,
-      model: env.WORKERS_AI_MODEL || DEFAULT_MODEL,
+      model,
       dashscopeFallback: !!env.DASHSCOPE_API_KEY,
     }), { status: 200, headers: { 'Content-Type': 'application/json' } });
   }
@@ -47,9 +50,11 @@ export async function onRequest({ request, env }) {
 
   // ---------------- PRIMARY: Workers AI ----------------
   if (env.AI) {
-    const model = env.WORKERS_AI_MODEL || DEFAULT_MODEL;
     try {
       const options = { messages, max_tokens: maxTokens, temperature };
+      if (model === DEFAULT_MODEL) {
+        options.chat_template_kwargs = { enable_thinking: false };
+      }
 
       if (wantStream) {
         const upstream = await env.AI.run(model, { ...options, stream: true });
@@ -65,7 +70,7 @@ export async function onRequest({ request, env }) {
       }
 
       const result = await env.AI.run(model, options);
-      const text = (result && result.response) || '';
+      const text = result?.choices?.[0]?.message?.content ?? result?.response ?? '';
       return new Response(
         JSON.stringify({
           id: 'wrai-' + Date.now(),
@@ -137,7 +142,7 @@ function transformStreamToOpenAI(upstreamStream) {
           if (!payload || payload === '[DONE]') continue;
           try {
             const parsed = JSON.parse(payload);
-            const chunk = parsed.response;
+            const chunk = parsed.choices?.[0]?.delta?.content ?? parsed.response;
             if (chunk) {
               controller.enqueue(
                 encoder.encode(

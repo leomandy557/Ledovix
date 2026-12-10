@@ -76,6 +76,16 @@
     font-weight: 650;
     text-decoration: none;
   }
+  #ledovix-motion .ll-lang {
+    min-height: 39px;
+    max-width: 130px;
+    padding: 0 8px;
+    border: 1px solid var(--ll-border);
+    border-radius: 9px;
+    background: #fffdf5;
+    color: var(--ll-accent);
+    font: inherit;
+  }
   #ledovix-motion .ll-quote-link:hover { background: #f2f4e7; }
   #ledovix-motion .ll-quote-link:focus-visible { outline: 2px solid var(--ll-accent); outline-offset: 3px; }
   #ledovix-motion main {
@@ -249,7 +259,7 @@
   #ledovix-motion .ll-chat {
     min-width: 0;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto minmax(120px, 1fr) auto;
     min-height: var(--ll-scene-height);
     border: 1px solid #c9cfbd;
     border-radius: 18px 15px 19px 14px / 16px 19px 16px 19px;
@@ -274,7 +284,33 @@
   }
   #ledovix-motion .ll-chat-header h2 { color: var(--ll-ink); font-size: 16px; font-weight: 700; }
   #ledovix-motion .ll-chat-header p { color: var(--ll-muted); font-size: 13px; }
-  #ledovix-motion .ll-message-area { padding: 14px clamp(10px, 3vw, 19px); }
+  #ledovix-motion .ll-message-area {
+    min-height: 0;
+    padding: 14px clamp(10px, 3vw, 19px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #ledovix-motion .ll-step {
+    margin-inline-start: auto;
+    color: var(--ll-accent);
+    white-space: nowrap;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  #ledovix-motion .ll-progress {
+    display: block;
+    width: 100%;
+    height: 5px;
+    border: 0;
+    border-radius: 2px;
+    appearance: none;
+    overflow: hidden;
+    background: #e2e4d7;
+    accent-color: var(--ll-accent);
+  }
+  #ledovix-motion .ll-progress::-webkit-progress-bar { background: #e2e4d7; }
+  #ledovix-motion .ll-progress::-webkit-progress-value { background: var(--ll-accent); }
+  #ledovix-motion .ll-progress::-moz-progress-bar { background: var(--ll-accent); }
   #ledovix-motion :is(.ll-log,.ll-earlier) { display: grid; align-content: start; gap: 9px; }
   #ledovix-motion .ll-earlier { margin-block: 8px 12px; }
   #ledovix-motion .ll-history summary { color: var(--ll-accent); padding: 4px 0; font-size: 13px; }
@@ -291,6 +327,7 @@
     font-family: "Nunito", "Trebuchet MS", sans-serif;
     font-weight: 600;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
   }
   #ledovix-motion .ll-message[data-speaker="you"] {
     justify-self: end;
@@ -330,7 +367,47 @@
     padding: 8px clamp(10px, 3vw, 19px) 14px;
   }
   #ledovix-motion .ll-choices { display: flex; flex-wrap: wrap; gap: 6px; }
-  #ledovix-motion[data-writing="true"] .ll-choices { visibility: hidden; }
+  #ledovix-motion .ll-choice-note {
+    display: block;
+    color: var(--ll-muted);
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  #ledovix-motion .ll-intake {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #ledovix-motion .ll-intake-label {
+    display: grid;
+    gap: 2px;
+    color: var(--ll-muted);
+    font-size: 13px;
+  }
+  #ledovix-motion .ll-intake input {
+    min-width: 0;
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--ll-border);
+    border-radius: 7px;
+    background: #fffef8;
+    padding: 6px 8px;
+    font-size: 16px;
+  }
+  #ledovix-motion .ll-intake-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 9px;
+  }
+  #ledovix-motion .ll-intake-row output { color: var(--ll-muted); font-size: 12px; }
+  #ledovix-motion .ll-lead-status[data-state="failed"] { color: #803d29; }
+  #ledovix-motion .ll-lead-status[data-state="sent"] { color: #34553b; }
+  #ledovix-motion .ll-brief { margin-top: 14px; }
+  @media (min-width: 651px) {
+    #ledovix-motion .ll-chat { height: max(540px, var(--ll-scene-height)); }
+  }
   #ledovix-motion .ll-choices button {
     min-height: 36px;
     border: 1px solid var(--ll-border);
@@ -409,7 +486,10 @@
     #ledovix-motion .ll-thought { top: 0; left: 46%; }
     #ledovix-motion .ll-thought span { min-height: 64px; font-size: 13px; }
     #ledovix-motion .ll-bulb { left: 29%; }
-    #ledovix-motion .ll-chat { min-height: 340px; }
+    #ledovix-motion .ll-chat { min-height: 430px; }
+    #ledovix-motion .ll-message-area { max-height: 490px; }
+    #ledovix-motion .ll-chat-header { flex-wrap: wrap; }
+    #ledovix-motion .ll-step { margin-inline-start: 0; }
   }
   @media (pointer: coarse) {
     #ledovix-motion .ll-choices button { min-height: 44px; }
@@ -423,10 +503,16 @@
 <div id="ledovix-motion">
   <header class="ll-nav">
 
-    <a class="ll-quote-link" href="./consultation.html">Request a quote</a>
+    <select class="ll-lang" aria-label="Consultation language">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="fr">Français</option>
+    </select>
+    <a class="ll-quote-link" href="#ll-consultation" data-copy="request">Request a quote</a>
   </header>
   <main>
-    <h1>Let’s talk about your LED project.</h1>
+    <h1 data-copy="headline">Let’s talk about your LED project.</h1>
     <div class="ll-workspace">
       <figure class="ll-stage" data-pose="idle" data-bulb="hidden" aria-label="Notebook-paper cutout of Leo">
         <img class="ll-watermark" src="data:image/png;base64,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" alt="" aria-hidden="true" width="360" height="88">
@@ -441,48 +527,56 @@
         </div>
         <figcaption class="ll-identity">
           <strong>Leo</strong>
-          <span>LED display specialist</span>
-          <button class="ll-replay" type="button" data-available="false">Replay animation</button>
+          <span data-copy="specialist">LED display specialist</span>
+          <button class="ll-replay" type="button" data-available="false" data-copy="replay">Replay animation</button>
         </figcaption>
       </figure>
-      <section class="ll-chat" aria-labelledby="ll-title">
+      <section class="ll-chat" id="ll-consultation" aria-labelledby="ll-title">
         <header class="ll-chat-header">
           <img class="ll-avatar" src="data:image/jpeg;base64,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" alt="" width="43" height="43">
           <div>
             <h2 id="ll-title">Leo’s assistant</h2>
-            <p>Project planner · Leo reviews quote requests</p>
+            <p data-copy="subtitle">Project planner · Leo reviews quote requests</p>
           </div>
+          <span class="ll-step"></span>
         </header>
         <div class="ll-message-area">
           <details class="ll-history" hidden>
-            <summary>Earlier messages</summary>
+            <summary data-copy="earlier">Earlier messages</summary>
             <div class="ll-earlier"></div>
           </details>
-          <div class="ll-log" role="log" aria-label="Consultation messages" aria-live="polite">
-            <p class="ll-message">Hi. Tell me a little about the display you have in mind.</p>
-          </div>
+          <div class="ll-log" role="log" aria-label="Consultation messages" aria-live="polite"></div>
           <div class="ll-typing" role="status" aria-label="Leo’s assistant is recording the project details" hidden>
             <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
           </div>
+          <section class="ll-brief" aria-labelledby="ll-brief-title" hidden>
+            <h2 id="ll-brief-title" data-copy="summary.title">Needs Collected</h2>
+            <dl></dl>
+            <p class="ll-lead-status" role="status"></p>
+            <button class="ll-quote-link ll-retry" type="button" data-copy="retry" hidden>Try sending again</button>
+            <button class="ll-restart" type="button" data-copy="summary.reset">Start New Consultation</button>
+          </section>
         </div>
         <div class="ll-controls">
           <div class="ll-choices" aria-label="Suggested replies"></div>
-          <form class="ll-composer">
-            <input aria-label="Your message" type="text" maxlength="400" autocomplete="off" placeholder="Tell us about your display…" required>
+          <div class="ll-intake-area" hidden></div>
+          <form class="ll-composer" aria-label="Ask for LED advice">
+            <input aria-label="Ask Leo’s assistant a question" type="text" maxlength="500" autocomplete="off" placeholder="Ask Leo’s assistant a question…" required>
             <button class="ll-send" type="submit" aria-label="Send message">↑</button>
           </form>
-          <section class="ll-brief" aria-labelledby="ll-brief-title" hidden>
-            <h2 id="ll-brief-title">Your project brief</h2>
-            <dl></dl>
-            <a class="ll-quote-link" href="./consultation.html">Continue to quote request</a>
-            <button class="ll-restart" type="button">Start another project</button>
-          </section>
+          <progress class="ll-progress" max="100" value="0" aria-label="Consultation progress"></progress>
         </div>
       </section>
     </div>
   </main>
 </div>
-<script>
+<script src="./backend/catalog.js" defer></script>
+<script src="./backend/recommend.js" defer></script>
+<script src="./backend/quoteEngine.js" defer></script>
+<script src="./backend/backend.js" defer></script>
+<script type="module">
+import { initConsultation } from './assets/consultation.js';
+
 (() => {
   const { protocol, hash, search } = window.location;
   if (['http:', 'https:'].includes(protocol) && ['#products', '#solutions', '#about'].includes(hash)) {
@@ -490,9 +584,6 @@
     return;
   }
   const root = document.getElementById('ledovix-motion');
-  if (protocol === 'file:') {
-    for (const link of root.querySelectorAll('.ll-quote-link')) link.href = 'https://www.ledovix.com/';
-  }
   const stage = root.querySelector('.ll-stage');
   const motionData = {"width":660,"height":990,"columns":7,"tileX":104,"tileY":0,"tileWidth":450,"tileHeight":700,"sequences":{"lift":[9,10,11,1,12,13,14,2,15,16,17,3],"penDown":[18,19,20,7],"strokes":[21,22,8,22,21,7],"consider":[23,24,25,4,26,27,28,5],"realize":[29,30,31,6],"settle":[32,33,4,34,35,2,14,13,12,1,11,10,9,0]},"idle":0,"notebookHeadRows":192,"notebookGazeFrames":[2,3,8,7,15,16,17,18,19,20,21,22],"atlas":"./assets/leo-motion-hd-atlas.webp","body":"./assets/leo-motion-hd-body.webp"};
   const spriteScale = motionData.width / 330;
@@ -516,28 +607,7 @@
   const atlas = new Image();
   const body = new Image();
   const thought = stage.querySelector('.ll-thought');
-  const replay = stage.querySelector('.ll-replay');
-  const log = root.querySelector('.ll-log');
-  const typing = root.querySelector('.ll-typing');
-  const history = root.querySelector('.ll-history');
-  const earlier = root.querySelector('.ll-earlier');
-  const choices = root.querySelector('.ll-choices');
-  const form = root.querySelector('.ll-composer');
-  const input = form.querySelector('input');
-  const sendButton = form.querySelector('button');
-  const brief = root.querySelector('.ll-brief');
-  const restart = brief.querySelector('button');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const unknown = 'To be confirmed';
-  const questions = [
-    { field: 'setting', title: 'Installation', prompt: 'Where will the LED display go?', replies: ['Outdoor display · 20 m²', 'Indoor display', 'Stage or event', 'Not sure yet'] },
-    { field: 'size', title: 'Screen size', prompt: 'Roughly how wide and tall is the space? An approximate area works too.', replies: ['Size undecided'] },
-    { field: 'distance', title: 'Viewing distance', prompt: 'How close will the nearest viewers be?', replies: ['Under 3 m', '3–10 m', 'Over 10 m', 'Not sure yet'] },
-    { field: 'content', title: 'Content', prompt: 'What will people mainly see on the screen?', replies: ['Video or images', 'Text or slides', 'A mix', 'Not sure yet'] },
-  ];
-  let project = {};
-  let busy = false;
-  let lastNote = '';
   let motionReady = false;
   let idleSway;
   let swayReturn;
@@ -560,7 +630,7 @@
     drawFrame(motionData.idle);
     canvas.hidden = false;
     idleFigure.hidden = true;
-    if (!busy) startIdleSway();
+    if (root.dataset.writing !== 'true') startIdleSway();
   }).catch(() => {});
 
   function drawTile(index, x, y, pixelWidth, pixelHeight) {
@@ -620,7 +690,7 @@
       idleSway?.cancel();
       idleSway = undefined;
       swayReturn?.cancel();
-    } else if (stage.dataset.pose === 'idle' && !busy) {
+    } else if (stage.dataset.pose === 'idle' && root.dataset.writing !== 'true') {
       startIdleSway();
     }
   });
@@ -700,68 +770,6 @@
     }
   }
 
-  function message(text, speaker) {
-    const bubble = document.createElement('p');
-    bubble.className = 'll-message';
-    bubble.dataset.speaker = speaker;
-    bubble.setAttribute('aria-label', speaker === 'you' ? 'You' : 'Leo’s assistant');
-    bubble.textContent = text;
-    if (log.children.length >= 4) {
-      earlier.append(log.firstElementChild);
-      history.hidden = false;
-    }
-    log.append(bubble);
-    animateIn(bubble);
-  }
-
-  function nextQuestion() {
-    return questions.find(({ field }) => !Object.hasOwn(project, field));
-  }
-
-  function showChoices() {
-    const question = nextQuestion();
-    choices.replaceChildren();
-    choices.hidden = !question;
-    if (!question) return;
-    for (const reply of question.replies) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = reply;
-      choices.append(button);
-    }
-  }
-
-  function capture(reply, expected) {
-    const captureResult = {};
-    const unsure = /^(?:not sure|size undecided|i[’']?m still exploring|undecided)\b/i.test(reply);
-    if (unsure) return { fields: { [expected.field]: unknown }, unsure: true };
-
-    const installations = [
-      [/\boutdoors?\b|户外|室外/i, 'Outdoor'],
-      [/\bindoors?\b|户内|室内/i, 'Indoor'],
-      [/\b(?:stage|event)\b|舞台/i, 'Stage or event'],
-    ].filter(([pattern]) => pattern.test(reply));
-    if (installations.length === 1) captureResult.setting = installations[0][1];
-
-    const area = reply.match(/\b(\d+(?:[.,]\d+)?)\s*(?:m²|㎡|m2\b|m\^2\b|sq\.?\s*m\b|square\s+met(?:er|re)s?\b|个?\s*平方(?:米)?|平米)/i);
-    if (area) captureResult.size = `${area[1]} m²`;
-    const sightline = reply.match(/(?:view(?:ing)? distance(?: is| of)?|viewers? (?:are )?|from)\s*[:≈~]?\s*(\d+(?:\.\d+)?)\s*(?:m\b|met(?:er|re)s?\b)/i);
-    if (sightline) captureResult.distance = `${sightline[1]} m`;
-
-    if (Object.keys(captureResult).length === 0) captureResult[expected.field] = reply;
-    return { fields: captureResult, unsure: false };
-  }
-
-  function noteFor(fields, unsure, question) {
-    if (unsure) return 'We can confirm that later.';
-    if (fields.setting === 'Outdoor' && fields.size) return `${fields.size} outdoors. Got it.`;
-    if (fields.setting === 'Indoor' && fields.size) return `${fields.size} indoors. Got it.`;
-    if (fields.size && fields.size.length <= 22) return `Screen size: ${fields.size}. Got it.`;
-    if (fields.setting && fields.setting.length <= 22) return `${fields.setting}. Got it.`;
-    if (fields.distance && fields.distance.length <= 22) return `Viewing distance: ${fields.distance}. Got it.`;
-    return `${question.title} noted.`;
-  }
-
   function wait(milliseconds) {
     return new Promise(resolve => setTimeout(resolve, milliseconds));
   }
@@ -779,8 +787,12 @@
     }
   }
 
-  async function playMotion(text) {
+  async function playMotion(text, short = false) {
     await readyToPlay;
+    if (!motionReady || reducedMotion.matches) {
+      note(text);
+      return;
+    }
     await settleIdleSway();
     const { lift, penDown, strokes, consider, realize, settle } = motionData.sequences;
     thought.replaceChildren();
@@ -788,116 +800,36 @@
     await move('raising the pen', lift, 68);
     await wait(110);
     await move('pen to paper', penDown, 70);
-    for (let pass = 0; pass < 4; pass += 1) {
+    for (let pass = 0; pass < (short ? 1 : 4); pass += 1) {
       await move('writing', strokes, 102);
     }
     await move('considering', consider, 86);
     note(text);
-    await wait(350);
-    stage.dataset.bulb = 'dim';
-    await move('realization', realize, 99);
-    stage.dataset.bulb = 'lit';
-    await wait(1100);
-    stage.dataset.bulb = 'hidden';
+    if (short) {
+      await move('realization', realize, 65);
+      await wait(240);
+    } else {
+      await wait(350);
+      stage.dataset.bulb = 'dim';
+      await move('realization', realize, 99);
+      stage.dataset.bulb = 'lit';
+      await wait(1100);
+      stage.dataset.bulb = 'hidden';
+    }
     await move('return to idle', settle, 63);
     stage.dataset.pose = 'idle';
     drawFrame(motionData.idle);
     startIdleSway();
   }
 
-  function lock(locked) {
-    busy = locked;
-    root.dataset.writing = String(locked);
-    sendButton.disabled = locked;
-    input.readOnly = locked;
-    replay.disabled = locked;
-    for (const choice of choices.children) choice.disabled = locked;
-  }
-
-  function showBrief() {
-    const table = brief.querySelector('dl');
-    table.replaceChildren();
-    for (const { field, title } of questions) {
-      const row = document.createElement('div');
-      const term = document.createElement('dt');
-      const definition = document.createElement('dd');
-      term.textContent = title;
-      definition.textContent = project[field];
-      row.append(term, definition);
-      table.append(row);
-    }
-    brief.hidden = false;
-    form.hidden = true;
-    restart.focus({ preventScroll: true });
-  }
-
-  async function reply(value) {
-    const question = nextQuestion();
-    const text = value.trim();
-    if (busy || !text || !question) return;
-    lock(true);
-    input.value = '';
-    message(text, 'you');
-    typing.hidden = false;
-    const { fields, unsure } = capture(text, question);
-    Object.assign(project, fields);
-    lastNote = noteFor(fields, unsure, question);
-    await playMotion(lastNote);
-
-    const upcoming = nextQuestion();
-    typing.hidden = true;
-    replay.dataset.available = 'true';
-    if (upcoming) {
-      message(upcoming.prompt, 'assistant');
-      showChoices();
-    } else {
-      message('Here’s your project brief. Continue to the quote request when you’re ready.', 'assistant');
-      showChoices();
-      showBrief();
-    }
-    lock(false);
-  }
-
-  function reset() {
-    project = {};
-    lastNote = '';
+  function resetMotion() {
     stage.dataset.pose = 'idle';
     stage.dataset.bulb = 'hidden';
     drawFrame(motionData.idle);
     thought.replaceChildren();
-    log.replaceChildren();
-    earlier.replaceChildren();
-    history.open = false;
-    history.hidden = true;
-    brief.hidden = true;
-    form.hidden = false;
-    input.value = '';
-    replay.dataset.available = 'false';
-    message('Hi. Tell me a little about the display you have in mind.', 'assistant');
-    showChoices();
   }
 
-  replay.addEventListener('click', async () => {
-    if (busy || !lastNote) return;
-    restart.disabled = true;
-    lock(true);
-    await playMotion(lastNote);
-    lock(false);
-    restart.disabled = false;
-  });
-  choices.addEventListener('click', event => {
-    const option = event.target.closest('button');
-    if (option) reply(option.textContent);
-  });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    reply(input.value);
-  });
-  restart.addEventListener('click', () => {
-    reset();
-    input.focus({ preventScroll: true });
-  });
-  reset();
+  initConsultation(root, { playMotion, resetMotion, animateIn });
 })();
 </script>
 
