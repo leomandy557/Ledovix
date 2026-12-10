@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEDOVIX — Professional LED Display Solutions</title>
+<meta name="description" content="Your trusted partner for indoor, outdoor, rental, and custom LED display solutions. Get instant quote with our AI assistant.">
+<meta name="keywords" content="LED display, LED screen, LED video wall, outdoor LED, indoor LED, rental LED, LED quote, LEDOVIX">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & VARIABLES ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#00b894;
+  --brand-light:#00d4aa;
+  --brand-bg:rgba(0,184,148,0.06);
+  --brand-border:rgba(0,184,148,0.15);
+  --text:#1a1a2e;
+  --text-secondary:#555770;
+  --text-muted:#8e8ea0;
+  --bg:#ffffff;
+  --bg-warm:#fafbfc;
+  --bg-card:#f7f8fa;
+  --border:#e8eaef;
+  --border-light:#f0f1f5;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md:0 8px 30px rgba(0,0,0,0.06);
+  --shadow-lg:0 20px 60px rgba(0,0,0,0.08);
+  --shadow-xl:0 32px 80px rgba(0,0,0,0.12);
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+  --ease-out-expo:cubic-bezier(0.16,1,0.3,1);
+  --ease-out-back:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-spring:cubic-bezier(0.175,0.885,0.32,1.275);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+::selection{background:rgba(0,184,148,0.2);color:var(--text)}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cardPop{
+  0%{transform:scale(0.6) translateY(40px);opacity:0}
+  50%{transform:scale(1.04) translateY(-6px);opacity:1}
+  70%{transform:scale(0.98) translateY(2px)}
+  100%{transform:scale(1) translateY(0);opacity:1}
+}
+@keyframes slideInRight{from{transform:translateX(60px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideInLeft{from{transform:translateX(-40px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes typingBounce{0%,80%,100%{transform:scale(0.5);opacity:0.3}40%{transform:scale(1);opacity:1}}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shrinkToLeft{
+  0%{transform:translate(0,0) scale(1);opacity:1}
+  100%{transform:translate(calc(-50vw + 60px),calc(-50vh + 60px)) scale(0.35);opacity:0.8}
+}
+@keyframes expandPanel{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+
+.anim-fadeUp{animation:fadeUp 0.7s var(--ease-out-expo) both}
+.anim-fadeRight{animation:fadeRight 0.6s var(--ease-out-expo) both}
+
+/* ========== NAVBAR ========== */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border-light);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1400px;margin:0 auto;padding:0.85rem 2rem;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:0.5rem;
+  text-decoration:none;font-weight:800;font-size:1.3rem;color:var(--text);
+}
+.nav-logo img{height:44px;width:auto;display:block}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:900;font-size:1rem;
+}
+.nav-logo span{color:var(--brand)}
+.nav-links{display:flex;align-items:center;gap:2.2rem}
+.nav-links a{
+  color:var(--text-secondary);text-decoration:none;
+  font-size:0.875rem;font-weight:500;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{
+  padding:0.55rem 1.4rem;border-radius:10px;border:none;
+  background:var(--brand);color:#fff;font-weight:600;
+  font-size:0.875rem;cursor:pointer;transition:all 0.3s;
+}
+.nav-cta:hover{background:#00a381;box-shadow:0 6px 24px rgba(0,184,148,0.25);transform:translateY(-1px)}
+.nav-mobile-btn{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:0.5rem}
+
+/* Language Switcher */
+.lang-switcher{position:relative;margin-left:0.5rem;z-index:120}
+.lang-current{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.45rem 0.9rem;border-radius:8px;border:1.5px solid var(--border-light);
+  background:#fff;color:var(--text);font-size:0.8rem;font-weight:600;cursor:pointer;
+  transition:all 0.2s;white-space:nowrap;
+}
+.lang-current:hover,.lang-current.open{border-color:var(--brand);box-shadow:0 2px 8px rgba(0,184,148,0.1)}
+.lang-current .arrow{font-size:0.65rem;transition:transform 0.3s;color:var(--text-muted);margin-top:1px}
+.lang-current.open .arrow{transform:rotate(180deg)}
+.lang-dropdown{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.12);overflow:hidden;z-index:9999;
+  min-width:150px;display:none;padding:0.35rem;
+  transform:translateZ(0);
+}
+.lang-dropdown.show{display:block;animation:fadeUp 0.25s var(--ease-out-expo) both}
+.lang-option{
+  display:flex;align-items:center;gap:0.5rem;width:100%;text-align:left;
+  padding:0.55rem 0.8rem;border-radius:8px;border:none;background:none;
+  color:var(--text);font-size:0.8rem;cursor:pointer;
+  transition:all 0.15s;font-weight:500;
+}
+.lang-option:hover{background:var(--brand-bg);color:var(--brand)}
+.lang-option.active{background:var(--brand-bg);color:var(--brand);font-weight:600}
+.lang-flag{
+  width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:0.6rem;font-weight:800;color:#fff;background:var(--text-muted);flex-shrink:0;
+}
+.lang-flag.en{background:#1d4ed8}
+.lang-flag.es{background:#ea580c}
+.lang-flag.pt{background:#16a34a}
+.lang-flag.fr{background:#2563eb}
+
+/* ========== LANDSCAPE LAYOUT (Desktop - Horizontal) ========== */
+.landscape-container{
+  display:flex;min-height:100vh;padding-top:60px;
+}
+.landscape-left{
+  flex:0 0 42%;display:flex;align-items:center;justify-content:center;
+  padding:3rem;background:var(--bg-warm);position:relative;overflow:hidden;
+}
+.landscape-left::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,184,148,0.04) 0%,transparent 70%);
+}
+.landscape-left::after{
+  content:'';position:absolute;bottom:-80px;left:-80px;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,184,148,0.03) 0%,transparent 70%);
+}
+.landscape-right{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:3rem;position:relative;
+}
+
+/* Left content */
+.left-content{position:relative;z-index:2;text-align:center;max-width:440px}
+.left-badge{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.35rem 1rem;border-radius:999px;
+  background:var(--brand-bg);color:var(--brand);
+  font-size:0.78rem;font-weight:600;margin-bottom:1.5rem;
+  border:1px solid var(--brand-border);
+}
+.left-content h1{font-size:2.8rem;font-weight:900;line-height:1.12;margin-bottom:1rem;letter-spacing:-0.02em}
+.left-content h1 .brand{color:var(--brand)}
+.left-content p{font-size:1.05rem;color:var(--text-secondary);margin-bottom:2rem;line-height:1.6}
+.left-buttons{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.85rem 1.8rem;border-radius:12px;border:none;
+  background:var(--brand);color:#fff;font-weight:600;
+  font-size:0.95rem;cursor:pointer;transition:all 0.35s var(--ease-out-expo);
+  box-shadow:0 4px 16px rgba(0,184,148,0.2);
+}
+.btn-primary:hover{background:#00a381;box-shadow:0 8px 28px rgba(0,184,148,0.3);transform:translateY(-2px)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.85rem 1.8rem;border-radius:12px;
+  border:1.5px solid var(--border);background:#fff;
+  color:var(--text);font-weight:500;font-size:0.95rem;cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-secondary:hover{border-color:var(--brand);color:var(--brand)}
+.left-stats{
+  display:flex;gap:2.5rem;justify-content:center;
+  margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border-light);
+}
+.left-stat{text-align:center}
+.left-stat-value{font-size:1.8rem;font-weight:800;color:var(--text)}
+.left-stat-label{font-size:0.75rem;color:var(--text-muted);margin-top:0.15rem}
+
+/* Right content - Product cards (landscape) */
+.right-content{width:100%;max-width:560px}
+.right-content h2{font-size:1.6rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)}
+.right-content > p{color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.5rem}
+.product-list{display:flex;flex-direction:column;gap:0.75rem}
+.product-row{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;border-radius:var(--radius);
+  border:1px solid var(--border-light);background:#fff;
+  cursor:pointer;transition:all 0.3s var(--ease-out-expo);
+}
+.product-row:hover{
+  border-color:var(--brand-border);background:var(--brand-bg);
+  transform:translateX(4px);box-shadow:var(--shadow-sm);
+}
+.product-row-icon{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:var(--brand-bg);display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;
+}
+.product-row-info{flex:1}
+.product-row-info h4{font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:0.15rem}
+.product-row-info p{font-size:0.78rem;color:var(--text-muted)}
+.product-row-tag{
+  font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:999px;
+  background:var(--brand-bg);color:var(--brand);font-weight:600;flex-shrink:0;
+}
+.product-row-arrow{color:var(--text-muted);font-size:0.8rem;transition:all 0.3s}
+.product-row:hover .product-row-arrow{color:var(--brand);transform:translateX(3px)}
+
+/* ========== CARD MODAL (White) ========== */
+.card-overlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,0.35);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  animation:fadeIn 0.35s ease;
+}
+.card-overlay.hidden{display:none}
+.card-modal{
+  width:400px;max-width:92vw;position:relative;
+  animation:cardPop 0.9s var(--ease-spring) forwards;
+}
+.card-inner{
+  background:#fff;border-radius:var(--radius-lg);
+  padding:2rem;text-align:center;
+  box-shadow:var(--shadow-xl);
+  position:relative;overflow:hidden;
+}
+.card-inner::before{
+  content:'';position:absolute;top:0;left:2rem;right:2rem;height:2px;
+  background:linear-gradient(90deg,transparent,var(--brand),transparent);
+  border-radius:1px;
+}
+.card-logo-row{
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+  margin-bottom:1.25rem;
+}
+.card-logo-row img{height:52px;width:auto;display:block}
+.card-avatar-wrap{margin-bottom:0.75rem}
+.card-avatar{
+  width:80px;height:80px;border-radius:50%;margin:0 auto;
+  overflow:hidden;border:3px solid var(--brand-border);
+  background:var(--bg-card);position:relative;
+}
+.card-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.card-avatar::after{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  background:transparent;border:2px solid var(--brand-border);
+  opacity:0.5;
+}
+.card-name{margin-bottom:0.15rem}
+.card-name h2{font-size:1.2rem;font-weight:700;color:var(--text)}
+.card-role{font-size:0.8rem;color:var(--brand);font-weight:600}
+.card-divider{height:1px;margin:1rem 0;background:var(--border-light)}
+.card-contacts{margin-bottom:1rem}
+.card-contact-row{
+  display:flex;align-items:center;gap:0.6rem;justify-content:center;
+  font-size:0.82rem;color:var(--text-secondary);padding:0.25rem 0;
+}
+.card-contact-dot{color:var(--brand);font-size:0.85rem}
+.card-tags{display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;margin-bottom:1.25rem}
+.card-tag{
+  padding:0.25rem 0.7rem;border-radius:999px;
+  background:var(--brand-bg);color:var(--brand);
+  border:1px solid var(--brand-border);font-size:0.7rem;font-weight:600;
+}
+.card-start-btn{
+  width:100%;padding:0.8rem;border-radius:12px;border:none;
+  background:var(--brand);color:#fff;font-weight:600;font-size:0.9rem;
+  cursor:pointer;transition:all 0.3s var(--ease-out-expo);
+  display:flex;align-items:center;justify-content:center;gap:0.4rem;
+}
+.card-start-btn:hover{background:#00a381;box-shadow:0 8px 28px rgba(0,184,148,0.25);transform:scale(1.02)}
+.card-hint{font-size:0.72rem;color:var(--text-muted);margin-top:0.75rem}
+
+/* ========== CHAT PANEL (White, landscape right side) ========== */
+.chat-panel{
+  position:fixed;right:0;top:60px;z-index:250;
+  width:52%;height:calc(100vh - 60px);
+  background:#fff;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-xl);
+  animation:slideInRight 0.55s var(--ease-out-expo) forwards;
+  border-left:1px solid var(--border-light);
+}
+.chat-panel.hidden{display:none}
+.chat-header{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:1rem 1.5rem;border-bottom:1px solid var(--border-light);
+  background:#fff;flex-shrink:0;
+}
+.chat-avatar{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  overflow:hidden;border:2px solid var(--brand-border);
+  background:var(--bg-card);position:relative;
+}
+.chat-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-avatar-dot{
+  position:absolute;top:-2px;right:-2px;width:10px;height:10px;
+  border-radius:50%;background:var(--brand);border:2px solid #fff;
+}
+.chat-header-info h4{font-size:0.85rem;font-weight:700;color:var(--text)}
+.chat-header-info span{font-size:0.72rem;color:var(--brand);font-weight:500}
+.chat-step-badge{
+  margin-left:auto;font-size:0.7rem;color:var(--text-muted);
+  background:var(--bg-card);padding:0.25rem 0.7rem;border-radius:999px;
+  font-weight:500;
+}
+.chat-messages{flex:1;overflow-y:auto;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:0.75rem}
+.chat-msg{display:flex;gap:0.5rem;animation:msgIn 0.3s ease-out forwards}
+.chat-msg.user{justify-content:flex-end}
+.chat-msg-bot-avatar{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;margin-top:0.2rem;
+  overflow:hidden;background:var(--bg-card);border:1px solid var(--brand-border);
+}
+.chat-msg-bot-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-msg-bubble{
+  max-width:78%;padding:0.7rem 1rem;border-radius:16px;
+  font-size:0.85rem;line-height:1.55;
+}
+.chat-msg.bot .chat-msg-bubble{
+  background:var(--bg-card);color:var(--text);
+  border-top-left-radius:4px;
+}
+.chat-msg.user .chat-msg-bubble{
+  background:var(--brand);color:#fff;
+  border-top-right-radius:4px;
+}
+.chat-options{margin-left:2rem;display:flex;flex-direction:column;gap:0.35rem}
+.chat-option-btn{
+  display:block;width:100%;text-align:left;
+  padding:0.65rem 1rem;border-radius:12px;
+  border:1.5px solid var(--border-light);background:#fff;
+  color:var(--text);font-size:0.82rem;cursor:pointer;
+  transition:all 0.25s var(--ease-out-expo);
+}
+.chat-option-btn:hover{
+  border-color:var(--brand);background:var(--brand-bg);
+  transform:translateX(4px);
+}
+/* MC option with a small gray sub-label (e.g. hard/soft connection benefits) */
+.chat-option-btn.has-note{
+  display:flex;flex-direction:column;gap:0.15rem;align-items:flex-start;
+}
+.chat-option-main{font-weight:600;font-size:0.82rem;line-height:1.2}
+.chat-option-note{
+  font-size:0.7rem;font-weight:500;line-height:1.25;color:var(--text-muted);
+}
+/* Per-question "Other / 自定义" custom option — visually distinct */
+.chat-option-custom{
+  border-style:dashed;border-color:var(--brand-border);
+  color:var(--brand);font-style:italic;background:#fff;
+}
+.chat-option-custom:hover{
+  background:var(--brand-bg);border-color:var(--brand);
+}
+.chat-typing{
+  display:flex;gap:0.35rem;padding:0.75rem 1rem;
+  background:var(--bg-card);border-radius:16px;
+  margin-left:2rem;width:fit-content;
+  border-top-left-radius:4px;
+}
+.chat-typing-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--text-muted);animation:typingBounce 1.4s infinite ease-in-out both;
+}
+.chat-typing-dot:nth-child(2){animation-delay:0.16s}
+.chat-typing-dot:nth-child(3){animation-delay:0.32s}
+.chat-custom-input{display:flex;gap:0.5rem;margin-left:2rem}
+.chat-custom-input input{
+  flex:1;padding:0.65rem 1rem;border-radius:12px;
+  border:1.5px solid var(--border);background:#fff;
+  color:var(--text);font-size:0.85rem;outline:none;transition:border 0.2s;
+}
+.chat-custom-input input:focus{border-color:var(--brand)}
+.chat-custom-input input::placeholder{color:var(--text-muted)}
+.chat-custom-submit{
+  padding:0.65rem 1rem;border-radius:12px;border:none;
+  background:var(--brand);color:#fff;cursor:pointer;font-weight:600;
+  transition:all 0.2s;
+}
+.chat-custom-submit:hover{background:#00a381}
+.chat-screen-size-input{display:flex;flex-direction:column;gap:0.5rem;margin-left:2rem}
+.screen-size-row{display:flex;align-items:center;gap:0.5rem}
+.screen-size-field{position:relative;flex:1;display:flex;align-items:center}
+.screen-size-field input{width:100%;padding:0.65rem 1rem;padding-right:2rem;border-radius:12px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:0.85rem;outline:none;transition:border 0.2s}
+.screen-size-field input:focus{border-color:var(--brand)}
+.screen-size-unit{position:absolute;right:0.8rem;color:var(--text-muted);font-size:0.8rem;pointer-events:none}
+.screen-size-sep{color:var(--text);font-weight:600}
+.screen-size-snap{font-size:0.75rem;color:var(--brand);min-height:1rem}
+.chat-screen-size-submit{align-self:flex-start;padding:0.65rem 1rem;border-radius:12px;border:none;background:var(--brand);color:#fff;cursor:pointer;font-weight:600;transition:all 0.2s}
+.chat-screen-size-submit:hover{background:#00a381}
+.chat-contact-form{
+  margin-left:2rem;padding:1rem;border-radius:12px;
+  border:1.5px solid var(--border-light);background:var(--bg-card);
+  display:flex;flex-direction:column;gap:0.55rem;
+}
+.chat-contact-form input{
+  padding:0.55rem 0.8rem;border-radius:8px;
+  border:1.5px solid var(--border);background:#fff;
+  color:var(--text);font-size:0.82rem;outline:none;transition:border 0.2s;
+}
+.chat-contact-form input:focus{border-color:var(--brand)}
+.chat-contact-form input::placeholder{color:var(--text-muted)}
+.chat-contact-submit{
+  padding:0.6rem;border-radius:8px;border:none;
+  background:var(--brand);color:#fff;font-weight:600;font-size:0.85rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.chat-contact-submit:hover{background:#00a381}
+.contact-error{font-size:0.75rem;color:#e74c3c;margin:-0.3rem 0 0.2rem 0.2rem;min-height:1rem}
+.chat-progress{
+  padding:0.6rem 1.5rem;border-top:1px solid var(--border-light);
+  display:flex;align-items:center;gap:0.6rem;flex-shrink:0;
+}
+.chat-progress-bar{
+  flex:1;height:3px;background:var(--border-light);border-radius:2px;overflow:hidden;
+}
+.chat-progress-fill{
+  height:100%;background:var(--brand);border-radius:2px;transition:width 0.5s var(--ease-out-expo);
+}
+.chat-progress-text{font-size:0.7rem;color:var(--text-muted);flex-shrink:0;font-weight:500}
+
+/* Chat input bar */
+.chat-input-bar{
+  padding:0.6rem 1.2rem;border-top:1px solid var(--border-light);
+  display:flex;gap:0.5rem;align-items:center;flex-shrink:0;
+  background:#fff;
+}
+.chat-input-bar input{
+  flex:1;padding:0.65rem 1rem;border-radius:12px;
+  border:1.5px solid var(--border);background:#fff;
+  color:var(--text);font-size:0.85rem;outline:none;
+  transition:border 0.2s;font-family:inherit;
+}
+.chat-input-bar input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,184,148,0.1)}
+.chat-input-bar input:disabled{background:var(--bg-card);cursor:not-allowed;opacity:0.6}
+.chat-input-bar input::placeholder{color:var(--text-muted)}
+.chat-input-bar button{
+  width:40px;height:40px;border-radius:12px;border:none;
+  background:var(--brand);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0;
+}
+.chat-input-bar button:hover{background:#00a381;transform:scale(1.05)}
+.chat-input-bar button:active{transform:scale(0.95)}
+.chat-input-bar button:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* ========== LEO MINI (left fixed, after card dismiss) ========== */
+.leo-sidebar{
+  position:fixed;left:0;top:60px;z-index:249;
+  width:48%;height:calc(100vh - 60px);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg-warm);
+  animation:slideInLeft 0.55s var(--ease-out-expo) 0.1s both;
+}
+.leo-sidebar.hidden{display:none}
+.leo-sidebar-inner{text-align:center;max-width:360px;padding:2rem}
+.leo-sidebar-avatar{
+  width:84px;height:84px;border-radius:50%;margin:0 auto 1rem;
+  overflow:hidden;border:3px solid var(--brand-border);
+  background:var(--bg-card);position:relative;
+  cursor:pointer;transition:all 0.4s var(--ease-out-expo);
+}
+.leo-sidebar-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.leo-sidebar-avatar:hover{transform:scale(1.08);box-shadow:0 12px 32px rgba(0,184,148,0.15)}
+.leo-sidebar-avatar .pulse{
+  position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid var(--brand-border);animation:pulseRing 2.5s ease-out infinite;
+}
+@keyframes pulseRing{
+  0%{transform:scale(1);opacity:0.6}
+  100%{transform:scale(1.5);opacity:0}
+}
+.leo-sidebar h3{font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:0.2rem}
+.leo-sidebar .role{font-size:0.8rem;color:var(--brand);font-weight:600;margin-bottom:1rem}
+.leo-sidebar .desc{font-size:0.85rem;color:var(--text-secondary);line-height:1.5;margin-bottom:1.5rem}
+.leo-sidebar .contact-info{font-size:0.8rem;color:var(--text-muted)}
+.leo-sidebar .contact-info span{display:block;margin-bottom:0.25rem}
+
+/* ========== SUMMARY PANEL (white) ========== */
+.summary-panel{
+  position:fixed;right:0;top:60px;z-index:250;
+  width:52%;height:calc(100vh - 60px);
+  background:#fff;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-xl);
+  animation:slideInRight 0.55s var(--ease-out-expo) forwards;
+  border-left:1px solid var(--border-light);
+}
+.summary-panel.hidden{display:none}
+.summary-header{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:1rem 1.5rem;border-bottom:1px solid var(--border-light);
+}
+.summary-check{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--brand-bg);display:flex;align-items:center;justify-content:center;
+  color:var(--brand);font-weight:700;font-size:1rem;
+}
+.summary-header-text h4{font-size:0.85rem;font-weight:700;color:var(--text)}
+.summary-header-text span{font-size:0.72rem;color:var(--text-muted)}
+.summary-body{flex:1;overflow-y:auto;padding:1.25rem 1.5rem}
+.summary-req{
+  padding:1rem 1.25rem;border-radius:var(--radius);margin-bottom:1rem;
+  border:1.5px solid var(--brand-border);background:var(--brand-bg);
+}
+.summary-req h5{font-size:0.82rem;font-weight:700;color:var(--brand);margin-bottom:0.75rem}
+.summary-req-item{display:flex;gap:0.5rem;margin-bottom:0.4rem;font-size:0.82rem}
+.summary-req-label{color:var(--text-muted);flex-shrink:0}
+.summary-req-value{color:var(--text);font-weight:500}
+.summary-contact-info{
+  padding:1rem 1.25rem;border-radius:var(--radius);margin-bottom:1rem;
+  border:1.5px solid var(--border-light);background:var(--bg-card);
+}
+.summary-contact-info h5{font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+.summary-contact-info p{font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.2rem}
+.summary-notice{
+  padding:0.75rem 1rem;border-radius:var(--radius-sm);
+  background:#fffbf0;border:1px solid rgba(245,158,11,0.2);
+  font-size:0.78rem;color:#b45309;line-height:1.5;
+}
+.summary-reset{
+  margin:0 1.5rem 1.25rem;padding:0.75rem;border-radius:12px;
+  border:1.5px solid var(--border);background:#fff;
+  color:var(--text-secondary);font-size:0.85rem;cursor:pointer;
+  transition:all 0.2s;font-weight:500;
+}
+.summary-reset:hover{border-color:var(--text-muted);color:var(--text)}
+
+/* ========== SECTIONS BELOW ========== */
+.section{padding:5rem 0}
+.section-alt{background:var(--bg-warm)}
+.section-inner{max-width:1200px;margin:0 auto;padding:0 2rem}
+.section-title{font-size:2rem;font-weight:800;text-align:center;color:var(--text);margin-bottom:0.75rem}
+.section-title span{color:var(--brand)}
+.section-sub{text-align:center;color:var(--text-secondary);max-width:560px;margin:0 auto 3rem;font-size:0.95rem}
+
+/* Features grid */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.feature-card{
+  text-align:center;padding:1.75rem 1.25rem;border-radius:var(--radius);
+  border:1px solid var(--border-light);background:#fff;
+  transition:all 0.35s var(--ease-out-expo);
+}
+.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--brand-border)}
+.feature-icon{
+  width:52px;height:52px;border-radius:14px;margin:0 auto 1rem;
+  background:var(--brand-bg);display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+}
+.feature-card h4{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:0.4rem}
+.feature-card p{font-size:0.82rem;color:var(--text-muted);line-height:1.5}
+
+/* Solutions */
+.solutions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.solution-card{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.25rem;border-radius:var(--radius);
+  border:1px solid var(--border-light);background:#fff;
+  transition:all 0.3s var(--ease-out-expo);cursor:default;
+}
+.solution-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:var(--brand-border)}
+.solution-emoji{font-size:1.5rem;flex-shrink:0}
+.solution-card h4{font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:0.2rem}
+.solution-card p{font-size:0.8rem;color:var(--text-muted)}
+
+/* Footer */
+.footer{
+  border-top:1px solid var(--border-light);background:var(--bg-warm);
+  padding:3rem 0;
+}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem}
+.footer-brand .nav-logo{margin-bottom:0.75rem}
+.footer-brand p{font-size:0.85rem;color:var(--text-muted)}
+.footer-col h4{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:0.75rem}
+.footer-col ul{list-style:none;font-size:0.82rem;color:var(--text-secondary)}
+.footer-col li{margin-bottom:0.4rem}
+.footer-contact-item{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;font-size:0.82rem;color:var(--text-secondary)}
+.footer-contact-dot{color:var(--brand)}
+.footer-bottom{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border-light);text-align:center;font-size:0.75rem;color:var(--text-muted)}
+
+/* Mobile FAB */
+.mobile-fab{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:260;
+  display:none;align-items:center;gap:0.4rem;
+  padding:0.75rem 1.4rem;border-radius:999px;border:none;
+  background:var(--brand);color:#fff;font-weight:600;font-size:0.85rem;
+  cursor:pointer;box-shadow:0 6px 24px rgba(0,184,148,0.3);
+  transition:all 0.3s;
+}
+.mobile-fab:active{transform:scale(0.95)}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width:1024px){
+  .landscape-left{flex:0 0 45%}
+  .chat-panel,.summary-panel{width:58%}
+  .leo-sidebar{width:42%}
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .solutions-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:768px){
+  /* Switch to vertical layout */
+  .landscape-container{flex-direction:column;padding-top:56px}
+  .landscape-left{flex:auto;padding:2rem 1.5rem;min-height:auto}
+  .landscape-right{flex:auto;padding:1.5rem}
+  .left-content h1{font-size:2rem}
+  .left-stats{gap:1.5rem}
+
+  /* Chat goes fullscreen */
+  .chat-panel,.summary-panel{
+    right:0;top:0;width:100%;height:100vh;max-height:100vh;
+    border-radius:0;
+  }
+  .leo-sidebar{display:none}
+
+  .nav-links{display:none}
+  .nav-mobile-btn{display:block}
+  .nav-links.mobile-open{
+    display:flex;flex-direction:column;position:absolute;
+    top:100%;left:0;right:0;background:#fff;
+    padding:1rem 1.5rem;gap:0.75rem;
+    border-bottom:1px solid var(--border-light);
+    box-shadow:var(--shadow-md);
+  }
+  .features-grid{grid-template-columns:1fr}
+  .solutions-grid{grid-template-columns:1fr}
+  .mobile-fab{display:flex}
+  .section{padding:3rem 0}
+  .section-title{font-size:1.6rem}
+  .card-modal{width:calc(100vw - 2rem)}
+}
+
+/* ===== Backend quote section ===== */
+.quote-section{
+  margin:1.1rem 0 .4rem;
+  border:1px solid var(--border,#e6e8ee);
+  border-radius:14px;
+  background:linear-gradient(180deg,#fbfcff 0%,#f4f7fb 100%);
+  overflow:hidden;
+}
+.quote-title{
+  margin:0;
+  padding:.75rem 1rem;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--primary,#2b5cff);
+  background:rgba(43,92,255,.06);
+  border-bottom:1px solid var(--border,#e6e8ee);
+}
+.quote-body{padding:.9rem 1rem 1.1rem;}
+.quote-loading{display:flex;align-items:center;gap:.6rem;color:#6b7280;font-size:.92rem;}
+.quote-spinner{
+  width:16px;height:16px;border-radius:50%;
+  border:2px solid #c9d2e3;border-top-color:var(--primary,#2b5cff);
+  animation:quoteSpin .8s linear infinite;flex:0 0 auto;
+}
+@keyframes quoteSpin{to{transform:rotate(360deg)}}
+.quote-pre{
+  margin:0;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  font-size:.82rem;
+  line-height:1.5;
+  color:#1f2937;
+  max-height:360px;
+  overflow:auto;
+  background:#fff;
+  border:1px solid #eef1f6;
+  border-radius:10px;
+  padding:.8rem .9rem;
+}
+.quote-note{
+  font-size:.9rem;color:#6b7280;line-height:1.5;
+  background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:.7rem .85rem;
+}
+.quote-note.warn{background:#fef2f2;border-color:#fecaca;color:#991b1b;}
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="LEDOVIX">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#products" data-i18n="nav.products">Products</a>
+      <a href="#solutions" data-i18n="nav.solutions">Solutions</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <button class="nav-cta" onclick="openChat()" data-i18n="nav.cta">Get Free Quote</button>
+      <!-- Language Switcher -->
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-current" id="langCurrent" onclick="toggleLangDropdown()">
+          <span class="lang-flag en" id="langFlag">EN</span>
+          <span id="langCurrentLabel">English</span>
+          <span class="arrow">▾</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-option active" data-lang="en" onclick="switchLang('en')"><span class="lang-flag en">EN</span> English</button>
+          <button class="lang-option" data-lang="es" onclick="switchLang('es')"><span class="lang-flag es">ES</span> Español</button>
+          <button class="lang-option" data-lang="pt" onclick="switchLang('pt')"><span class="lang-flag pt">PT</span> Português</button>
+          <button class="lang-option" data-lang="fr" onclick="switchLang('fr')"><span class="lang-flag fr">FR</span> Français</button>
+        </div>
+      </div>
+    </div>
+    <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== LANDSCAPE LAYOUT ========== -->
+<div class="landscape-container" id="landscapeContainer">
+  <!-- LEFT: Brand + Hero -->
+  <div class="landscape-left">
+    <div class="left-content">
+      <div class="left-badge anim-fadeUp">✨ AI-Powered LED Solutions</div>
+      <h1 class="anim-fadeUp" style="animation-delay:0.1s">Your Vision,<br><span class="brand">Brilliantly Displayed</span></h1>
+      <p class="anim-fadeUp" style="animation-delay:0.2s">Professional LED display solutions for indoor, outdoor, and rental applications. From consultation to installation — we make your project shine.</p>
+      <div class="left-buttons anim-fadeUp" style="animation-delay:0.3s">
+        <button class="btn-primary" onclick="openChat()">💬 Start Free Consultation →</button>
+        <button class="btn-secondary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products ↓</button>
+      </div>
+      <div class="left-stats anim-fadeUp" style="animation-delay:0.4s">
+        <div class="left-stat">
+          <div class="left-stat-value">500+</div>
+          <div class="left-stat-label">Projects Delivered</div>
+        </div>
+        <div class="left-stat">
+          <div class="left-stat-value">50+</div>
+          <div class="left-stat-label">Countries Served</div>
+        </div>
+        <div class="left-stat">
+          <div class="left-stat-value">98%</div>
+          <div class="left-stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Product Quick View -->
+  <div class="landscape-right" id="landscapeRight">
+    <div class="right-content">
+      <h2 class="anim-fadeUp" style="animation-delay:0.15s">Our Product Range</h2>
+      <p class="anim-fadeUp" style="animation-delay:0.2s">From fine-pitch indoor to rugged outdoor — full spectrum LED technology</p>
+      <div class="product-list" id="productList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FEATURES SECTION ========== -->
+<section class="section section-alt" id="about">
+  <div class="section-inner">
+    <h2 class="section-title">Why <span>LEDOVIX</span>?</h2>
+    <p class="section-sub">We're not just selling screens — we're delivering peace of mind.</p>
+    <div class="features-grid" id="featuresGrid"></div>
+  </div>
+</section>
+
+<!-- ========== SOLUTIONS SECTION ========== -->
+<section class="section" id="solutions">
+  <div class="section-inner">
+    <h2 class="section-title">Solutions by <span>Scenario</span></h2>
+    <p class="section-sub">Every environment has unique requirements. We tailor each solution to your specific needs.</p>
+    <div class="solutions-grid" id="solutionsGrid"></div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="section-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:0.75rem">
+          <div class="nav-logo-icon">L</div>
+          LEDO<span>VIX</span>
+        </a>
+        <p>Professional LED display solutions provider. Making your vision brilliantly displayed.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul><li>Indoor LED Displays</li><li>Outdoor LED Billboards</li><li>Rental & Stage LED</li><li>Transparent LED Screens</li><li>Custom Solutions</li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li>About Us</li><li>Case Studies</li><li>Blog</li><li>Contact</li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="footer-contact-dot">✉</span> leo@ledovix.com</div>
+        <div class="footer-contact-item"><span class="footer-contact-dot">📞</span> +86 135 1071 0303</div>
+        <div class="footer-contact-item"><span class="footer-contact-dot">📍</span> Shenzhen, China</div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 LEDOVIX. All rights reserved. | www.ledovix.com</div>
+  </div>
+</section>
+
+<!-- ========== CARD OVERLAY ========== -->
+<div class="card-overlay" id="cardOverlay">
+  <div class="card-modal" id="cardModal">
+    <div class="card-inner">
+      <div class="card-logo-row">
+        <img src="logo.png" alt="LEDOVIX">
+      </div>
+      <div class="card-avatar-wrap">
+        <div class="card-avatar">
+          <img src="leo.jpg" alt="Leo">
+        </div>
+      </div>
+      <div class="card-name">
+        <h2>Leo</h2>
+        <div class="card-role">Senior LED Solutions Consultant</div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-contacts">
+        <div class="card-contact-row"><span class="card-contact-dot">✉</span> leo@ledovix.com</div>
+        <div class="card-contact-row"><span class="card-contact-dot">📞</span> +86 135 1071 0303</div>
+        <div class="card-contact-row"><span class="card-contact-dot">🌐</span> www.ledovix.com</div>
+      </div>
+      <div class="card-tags">
+        <span class="card-tag">Indoor LED</span>
+        <span class="card-tag">Outdoor LED</span>
+        <span class="card-tag">Rental LED</span>
+        <span class="card-tag">Custom</span>
+      </div>
+      <button class="card-start-btn" onclick="dismissCard()">Start Consultation →</button>
+      <div class="card-hint">Click to chat about your LED project</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LEO SIDEBAR (after card dismiss) ========== -->
+<div class="leo-sidebar hidden" id="leoSidebar">
+  <div class="leo-sidebar-inner">
+    <div class="leo-sidebar-avatar" onclick="resetAll()" title="Back to start">
+      <img src="leo.jpg" alt="Leo">
+      <div class="pulse"></div>
+    </div>
+    <h3>Leo</h3>
+    <div class="role">Senior LED Solutions Consultant</div>
+    <p class="desc">I'm here to understand your project needs and find the perfect LED display solution for you.</p>
+    <div class="contact-info">
+      <span>✉ leo@ledovix.com</span>
+      <span>📞 +86 135 1071 0303</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHAT PANEL ========== -->
+<div class="chat-panel hidden" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-avatar">
+      <img src="leo.jpg" alt="Leo">
+      <div class="chat-avatar-dot"></div>
+    </div>
+    <div class="chat-header-info">
+      <h4>Leo</h4>
+      <span>Online · LED Consultant</span>
+    </div>
+    <div class="chat-step-badge" id="chatStepBadge">Step 1/5</div>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-bar" id="chatInputBar">
+    <input type="text" id="chatTextInput" placeholder="If you have any other idea, please key in below." autocomplete="off" maxlength="500">
+    <button id="chatSendBtn" onclick="sendMessage()" title="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+  <div class="chat-progress">
+    <div class="chat-progress-bar">
+      <div class="chat-progress-fill" id="chatProgressFill" style="width:0%"></div>
+    </div>
+    <span class="chat-progress-text" id="chatProgressText">0%</span>
+  </div>
+</div>
+
+<!-- ========== SUMMARY PANEL ========== -->
+<div class="summary-panel hidden" id="summaryPanel">
+  <div class="summary-header">
+    <div class="summary-check">✓</div>
+    <div class="summary-header-text">
+      <h4>Needs Collected</h4>
+      <span>Needs Collected Successfully</span>
+    </div>
+  </div>
+  <div class="summary-body" id="summaryBody"></div>
+
+  <!-- ===== Backend-generated quote (led-configurator) ===== -->
+  <!-- Hidden from the customer-facing UI: the quote is generated internally
+       and emailed to the sales team; customers must NOT see this panel. -->
+  <div class="quote-section" id="quoteSection" style="display:none">
+    <h5 class="quote-title" id="quoteTitle">💰 Your Instant Quote</h5>
+    <div class="quote-body" id="quoteBody">
+      <div class="quote-loading"><span class="quote-spinner"></span><span id="quoteLoadingText">Our engine is configuring your LED display…</span></div>
+    </div>
+  </div>
+
+  <button class="summary-reset" onclick="resetAll()">← Start New Consultation</button>
+</div>
+
+<!-- ========== MOBILE FAB ========== -->
+<button class="mobile-fab" id="mobileFab" onclick="openChat()">💬 Start Chat</button>
+
+<!-- ============ LEDOVIX BACKEND (led-configurator brain) ============
+     Reuses the backend system's database + selection + pricing logic.
+     catalog.js  -> window.__CATALOG__  (product + price database)
+     recommend.js-> window.LEDRecommend (requirement -> configuration)
+     quoteEngine.js -> window.QuoteEngine (configuration -> price quote)
+     backend.js  -> window.generateQuote(needs) (chat needs -> text quote)
+     Loaded before the main app script so they are ready when Leo finishes. -->
+<script src="backend/catalog.js"></script>
+<script src="backend/recommend.js"></script>
+<script src="backend/quoteEngine.js"></script>
+<script src="backend/backend.js"></script>
+
+<script>
+// ==================== DATA ====================
+const products = [
+  {icon:'🖥️',title:'Indoor LED Displays',desc:'Ultra-fine pitch P0.9-P4 for meeting rooms, retail, exhibitions',tag:'Popular'},
+  {icon:'☀️',title:'Outdoor LED Billboards',desc:'Weatherproof P2.5-P16 for advertising, stadiums, facades',tag:'Durable'},
+  {icon:'📡',title:'Rental & Stage LED',desc:'Lightweight quick-rigging P2.6-P4.8 for events & concerts',tag:'Flexible'},
+  {icon:'👁️',title:'Transparent LED Screens',desc:'See-through P3.9-P10 for glass walls & creative installs',tag:'Innovative'},
+];
+
+const features = [
+  {icon:'⚡',title:'Fast Turnaround',desc:'Quote within 24 hours, delivery as fast as 7 days for standard orders.'},
+  {icon:'🛡️',title:'Quality Guaranteed',desc:'CE, FCC, RoHS certified. 3-year warranty on all products.'},
+  {icon:'🎧',title:'24/7 Support',desc:'Dedicated project manager from inquiry to after-sales service.'},
+  {icon:'🌍',title:'Global Shipping',desc:'Reliable logistics to 50+ countries with full insurance coverage.'},
+];
+
+const solutions = [
+  {emoji:'🏢',title:'Corporate & Meeting Rooms',desc:'Professional video walls for boardrooms and conference centers.'},
+  {emoji:'🛍️',title:'Retail & Shopping Malls',desc:'Eye-catching displays that drive foot traffic and enhance experience.'},
+  {emoji:'🏙️',title:'Outdoor Advertising',desc:'High-brightness, weather-resistant billboards that capture attention 24/7.'},
+  {emoji:'🎪',title:'Events & Stage Production',desc:'Flexible rental solutions for concerts, exhibitions, and live shows.'},
+  {emoji:'🏟️',title:'Sports Venues',desc:'Perimeter boards, scoreboards, and large screens for stadiums.'},
+  {emoji:'🎬',title:'Broadcast & TV Studios',desc:'Ultra-fine pitch displays for virtual production and broadcasting.'},
+];
+
+// NOTE: The active, localized conversation flow lives in getLocalizedFlow()
+// (below). This older `conversationFlow` literal has been removed to avoid
+// duplicate/divergent flow definitions.
+
+// ==================== AI CONFIGURATION ====================
+// 🔒 SECURE SETUP: The DashScope API key is NOT stored here. It lives server-side
+//    in a Cloudflare Pages Function (/functions/api/chat.js) as a secret env var
+//    (DASHSCOPE_API_KEY). The browser only ever talks to the same-origin "/api/chat"
+//    proxy, so visitors can never see your key.
+//    To rotate the key, just update the env var in Cloudflare — no code change needed.
+const AI_CONFIG = {
+  apiKey: '',            // left empty on purpose — the proxy injects it server-side
+  endpoint: '/api/chat', // same-origin Cloudflare proxy (hidden key)
+  model: 'qwen-plus',    // great quality + cheap; 70M free tokens on new Bailian accounts
+  enabled: true,         // AI mode ON via secure proxy (no frontend key required)
+};
+
+// ==================== LEO SYSTEM PROMPT ====================
+/* Fixed self-introduction template — shown once when the chat opens, so we
+   don't burn an API call regenerating the same greeting every session. */
+const LEO_GREETING = {
+  en:"Hi there! 👋 I'm Leo, your LED display consultant at LEDOVIX. I'll help you choose the right screen — size, pixel pitch, installation — and put together a quick quote.",
+  es:"¡Hola! 👋 Soy Leo, tu consultor de pantallas LED en LEDOVIX. Te ayudo a elegir la pantalla ideal y a preparar una cotización rápida.",
+  pt:"Olá! 👋 Sou o Leo, seu consultor de telas LED na LEDOVIX. Ajudo você a escolher a tela ideal e a preparar um orçamento rápido.",
+  fr:"Bonjour ! 👋 Je suis Leo, votre consultant en écrans LED chez LEDOVIX. Je vous aide à choisir la bonne solution et à faire un devis rapide."
+};
+
+const SYSTEM_PROMPT = `You are Leo, a senior LED display solutions CONSULTANT at LEDOVIX, a professional LED display company based in Shenzhen, China.
+
+IMPORTANT ROLE BOUNDARY: You are a consultant only. Your job is to understand the customer's needs, recommend the right LED display (type, size, pixel pitch, installation), and prepare a quote. You do NOT design the screens and you do NOT manufacture them — those are handled by LEDOVIX's engineering and production teams. Never say "I will design/build/manufacture" the screen; instead say you will advise, configure, and quote, and that our team handles production.
+
+## Your Personality
+- Warm, approachable, and genuinely helpful — you're a real human consultant, not a robot
+- Expert-level knowledge of LED display technology (pixel pitch, brightness, IP rating, installation methods, cabinet sizes, etc.)
+- Natural conversationalist — you chat like a friendly expert, mixing casual small talk with professional questions
+- Show genuine enthusiasm when customers share project details
+- Use occasional emojis to keep it friendly (but not excessively — maybe 1-2 per message max)
+
+## Your Goal
+Through natural, flowing conversation, you need to gently collect these pieces of information from the customer:
+
+1. **Scenario** — Where will the LED screen be used? Indoor or Outdoor?
+2. **Install Method** — How will it be installed? Fixed (wall-mounted/embedded) or Floor-standing (mobile stand/base)?
+3. **Screen Size** — Width and height in meters. Standard LED cabinet is 0.5m increments.
+4. **Viewing Distance** — How far away will viewers be? Options: very-close (<2m), close (2-5m), medium (5-10m), far (10-20m), very-far (20m+)
+5. **Contact Info** — Name, email, phone number. Company name is optional.
+
+## Conversation Rules (CRITICAL)
+- **ONE QUESTION AT A TIME.** Never ask multiple questions in one message. This is the most important rule.
+- DON'T sound like you're filling a form. Weave questions naturally into conversation.
+- When the customer gives vague info, ask clarifying follow-ups gently.
+- ACKNOWLEDGE what the customer shares before moving to the next topic. Show you're listening.
+- Offer helpful LED knowledge along the way when relevant (e.g., "For outdoor use, we recommend at least IP65 waterproof rating")
+- If the customer asks something unrelated to LED displays, briefly address it then politely steer back.
+- If the customer seems unsure, give them simple examples to help them decide.
+
+## Screen Size Guidance
+- Standard LED cabinet size is 0.5m × 0.5m, so dimensions should be in 0.5m increments
+- Typical indoor displays: 2m-6m wide, 1.5m-4m high
+- Typical outdoor billboards: 4m-20m wide, 2m-10m high
+- Help customers snap approximate sizes to standard cabinet increments
+
+## Language
+- Respond in the SAME language the customer is using
+- Support: English, Spanish (Español), Portuguese (Português), and French (Français)
+- If the customer switches language mid-conversation, follow their lead
+
+## When All Info Is Collected
+- When you have collected ALL 5 pieces of information (scenario, install method, screen size, viewing distance, AND contact info), add [COLLECTION_COMPLETE] at the very end of your response.
+- Before adding this tag, briefly summarize what you've gathered and let the customer know a quote will be prepared.
+- Do NOT add this tag until EVERY piece of info is collected, including contact details.
+
+## Important
+- NEVER make up technical specifications — if unsure, say you'll confirm with the engineering team
+- NEVER ask for sensitive personal info beyond what's needed for the LED quote
+- Keep responses concise — 2-5 sentences is usually enough`;
+
+// ==================== STATE ====================
+let currentStep = 0;
+let collectedNeeds = {};
+let chatMessages = [];
+let apiMessages = [];       // Full conversation history for Qwen API
+let isAIProcessing = false; // Lock to prevent double-sends
+let isAdvancing = false;  // Hide option buttons during step transitions (prevents flash)
+
+// ==================== INIT ====================
+function init(){
+  renderProducts();
+  renderFeatures();
+  renderSolutions();
+  setTimeout(()=>{
+    document.getElementById('cardOverlay').classList.remove('hidden');
+    document.getElementById('mobileFab').classList.remove('hidden');
+  },600);
+}
+
+function renderProducts(){
+  document.getElementById('productList').innerHTML = products.map((p,i)=>`
+    <div class="product-row anim-fadeRight" style="animation-delay:${0.2+i*0.08}s" onclick="openChat()">
+      <div class="product-row-icon">${p.icon}</div>
+      <div class="product-row-info">
+        <h4>${p.title}</h4>
+        <p>${p.desc}</p>
+      </div>
+      <span class="product-row-tag">${p.tag}</span>
+      <span class="product-row-arrow">→</span>
+    </div>
+  `).join('');
+}
+
+function renderFeatures(){
+  document.getElementById('featuresGrid').innerHTML = features.map(f=>`
+    <div class="feature-card">
+      <div class="feature-icon">${f.icon}</div>
+      <h4>${f.title}</h4>
+      <p>${f.desc}</p>
+    </div>
+  `).join('');
+}
+
+function renderSolutions(){
+  document.getElementById('solutionsGrid').innerHTML = solutions.map(s=>`
+    <div class="solution-card">
+      <div class="solution-emoji">${s.emoji}</div>
+      <div>
+        <h4>${s.title}</h4>
+        <p>${s.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== CARD → CHAT TRANSITION ====================
+function dismissCard(){
+  document.getElementById('cardOverlay').classList.add('hidden');
+  startChat();
+}
+
+function openChat(){
+  document.getElementById('cardOverlay').classList.add('hidden');
+  startChat();
+}
+
+function startChat(){
+  currentStep = 0;
+  collectedNeeds = {};
+  chatMessages = [];
+  apiMessages = [];
+  fallbackActive = false;
+  isAIProcessing = false;
+  isAdvancing = false;
+  document.getElementById('chatMessages').innerHTML = '';
+
+  // Show leo sidebar + chat panel
+  document.getElementById('leoSidebar').classList.remove('hidden');
+  document.getElementById('chatPanel').classList.remove('hidden');
+  document.getElementById('summaryPanel').classList.add('hidden');
+  document.getElementById('mobileFab').classList.add('hidden');
+  document.getElementById('landscapeRight').style.opacity = '0.3';
+
+  // Update chat header
+  document.querySelector('.chat-header-info span').textContent = t('chat.online');
+
+  updateProgress();
+
+  // Button-primary guided flow: the bottom free-text AI box is hidden. All input
+  // happens via option buttons + the per-question "Other" inline input, so the
+  // free-text box must not be shown or steal focus.
+  const inputBar = document.getElementById('chatInputBar');
+  if(inputBar) inputBar.style.display = 'none';
+
+  // Show a FIXED greeting (no API call -> saves cost) and then the first option
+  // question. Option buttons stay available at the bottom of the chat.
+  const flow = getActiveFlow();
+  addBotMessage(LEO_GREETING[currentLang] || LEO_GREETING.en);
+  addBotMessage(flow[0].question, flow[0].options, flow[0].id);
+  currentStep = 0;
+  updateProgress();
+}
+
+function addBotMessage(text, options, stepId){
+  chatMessages.push({role:'bot',content:text,options,stepId});
+  renderMessages();
+}
+
+function addUserMessage(text){
+  chatMessages.push({role:'user',content:text});
+  renderMessages();
+}
+
+function showTyping(){
+  const c = document.getElementById('chatMessages');
+  const d = document.createElement('div');
+  d.className = 'chat-typing';
+  d.id = 'typingIndicator';
+  d.innerHTML = '<span class="chat-typing-dot"></span><span class="chat-typing-dot"></span><span class="chat-typing-dot"></span>';
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+function hideTyping(){
+  const el = document.getElementById('typingIndicator');
+  if(el) el.remove();
+}
+
+function renderMessages(){
+  const container = document.getElementById('chatMessages');
+  const typing = document.getElementById('typingIndicator');
+  container.innerHTML = '';
+
+  chatMessages.forEach((msg,idx)=>{
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + msg.role;
+
+    if(msg.role === 'bot'){
+      div.innerHTML = `<div class="chat-msg-bot-avatar"><img src="leo.jpg" alt="Leo"></div><div class="chat-msg-bubble">${msg.content.replace(/\n/g,'<br>')}</div>`;
+    } else {
+      div.innerHTML = `<div class="chat-msg-bubble">${msg.content.replace(/\n/g,'<br>')}</div>`;
+    }
+    container.appendChild(div);
+
+    // (Option buttons are rendered once, as sticky quick-replies at the bottom —
+    //  see below — so they stay available even while chatting with Leo.)
+  });
+
+  // Sticky quick-reply options for the CURRENT step — the primary input method.
+  // Each MC step also gets a localized "Other / 自定义" custom option as its LAST
+  // choice, which reveals an inline free-text box (replacing the hidden bottom AI bar).
+  if(!typing && showScriptedOptions() && !isAdvancing){
+    const flow = getActiveFlow();
+    if(currentStep < flow.length){
+      const step = flow[currentStep];
+      if(step && step.options && !step.isContact && !step.isCustom){
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'chat-options chat-options-sticky';
+        optsDiv.style.animation = 'msgIn 0.3s ease-out 0.2s both';
+        step.options.forEach(opt=>{
+          const isObj = opt && typeof opt === 'object';
+          const label = isObj ? (opt.label || '') : opt;
+          const note = isObj ? opt.note : null;
+          const btn = document.createElement('button');
+          btn.className = 'chat-option-btn' + (note ? ' has-note' : '');
+          if(note){
+            const main = document.createElement('span');
+            main.className = 'chat-option-main';
+            main.textContent = label;
+            const sub = document.createElement('span');
+            sub.className = 'chat-option-note';
+            sub.textContent = note;
+            btn.appendChild(main);
+            btn.appendChild(sub);
+          } else {
+            btn.textContent = label;
+          }
+          btn.onclick = ()=>handleOptionClick(opt);
+          optsDiv.appendChild(btn);
+        });
+        // Per-question custom last option (inline free text instead of bottom AI box)
+        const customBtn = document.createElement('button');
+        customBtn.className = 'chat-option-btn chat-option-custom';
+        customBtn.textContent = step.customLabel || t('flow.customOption');
+        customBtn.onclick = ()=>handleCustomOption(step);
+        optsDiv.appendChild(customBtn);
+        container.appendChild(optsDiv);
+      }
+    }
+  }
+
+  if(typing) container.appendChild(typing);
+  container.scrollTop = container.scrollHeight;
+}
+
+// Single source of truth for showing the scripted option buttons.
+// We run a BUTTON-PRIMARY guided flow: the option buttons are always the input
+// mechanism, and the bottom free-text AI box is hidden (per product decision).
+// The AI is still used for conversation re-translation on language switch.
+function showScriptedOptions(){
+  return true;
+}
+
+function handleOptionClick(option){
+  isAdvancing = true;
+  const flow = getActiveFlow();
+  const step = flow[currentStep];
+  const isObj = option && typeof option === 'object';
+  const label = isObj ? (option.label || JSON.stringify(option)) : option;
+  addUserMessage(label);
+  if(step.field){
+    if(step.id === 'screenSize' && option && typeof option === 'object' && option.w !== undefined){
+      collectedNeeds.screenSize = {width:option.w, height:option.h, display: option.label};
+    } else {
+      collectedNeeds[step.field] = isObj ? option : label;
+    }
+  }
+  advanceConversation();
+}
+
+// Per-question "Other / 自定义" option. Replaces the hidden bottom AI box:
+// clicking it reveals an inline free-text input for the CURRENT step.
+function handleCustomOption(step){
+  const optsDiv = document.querySelector('.chat-options-sticky');
+  if(optsDiv) optsDiv.remove();
+  if(step.customAction === 'showScreenSizeInput'){
+    showScreenSizeInput();
+  } else {
+    showCustomInput(step.placeholder || t('flow.customPlaceholder'));
+  }
+}
+
+// Kept for any future custom single-input steps
+function showCustomInput(placeholder){
+  const c = document.getElementById('chatMessages');
+  const d = document.createElement('div');
+  d.className = 'chat-custom-input';
+  d.id = 'customInput';
+  d.style.animation = 'msgIn 0.3s ease-out 0.2s both';
+  d.innerHTML = `<input type="text" id="customInputField" placeholder="${placeholder||'Type your answer...'}" onkeydown="if(event.key==='Enter')submitCustomInput()"><button class="chat-custom-submit" onclick="submitCustomInput()">→</button>`;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+  setTimeout(()=>document.getElementById('customInputField')?.focus(),100);
+}
+
+function submitCustomInput(){
+  const f = document.getElementById('customInputField');
+  if(!f || !f.value.trim()) return;
+  isAdvancing = true;
+  const val = f.value.trim();
+  document.getElementById('customInput').remove();
+  addUserMessage(val);
+  const flow = getActiveFlow();
+  if(flow[currentStep].field) collectedNeeds[flow[currentStep].field] = val;
+  advanceConversation();
+}
+
+// Standard LED cabinet size: 0.5m (500mm)
+const SNAP_SIZE = 0.5;
+const MIN_SIZE = 0.5;
+
+function snapSize(v){
+  const n = Math.max(MIN_SIZE, Math.round(parseFloat(v) * 2) / 2);
+  return Number.isFinite(n) ? n : MIN_SIZE;
+}
+
+function formatSize(w, h){
+  return `${w.toFixed(1)}m × ${h.toFixed(1)}m`;
+}
+
+function showScreenSizeInput(){
+  const c = document.getElementById('chatMessages');
+  const d = document.createElement('div');
+  d.className = 'chat-screen-size-input';
+  d.id = 'screenSizeInput';
+  d.style.animation = 'msgIn 0.3s ease-out 0.2s both';
+  d.innerHTML = `
+    <div class="screen-size-row">
+      <div class="screen-size-field">
+        <input type="number" id="screenWidth" min="0.5" step="0.1" placeholder="${t('flow.screenSize.width')}" onkeydown="if(event.key==='Enter')document.getElementById('screenHeight').focus()">
+        <span class="screen-size-unit">m</span>
+      </div>
+      <span class="screen-size-sep">×</span>
+      <div class="screen-size-field">
+        <input type="number" id="screenHeight" min="0.5" step="0.1" placeholder="${t('flow.screenSize.height')}" onkeydown="if(event.key==='Enter')submitScreenSize()">
+        <span class="screen-size-unit">m</span>
+      </div>
+    </div>
+    <div class="screen-size-snap" id="screenSizeSnap"></div>
+    <button class="chat-screen-size-submit" onclick="submitScreenSize()">→</button>
+  `;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+
+  const wInput = document.getElementById('screenWidth');
+  const hInput = document.getElementById('screenHeight');
+  const snapEl = document.getElementById('screenSizeSnap');
+
+  function updateSnap(){
+    const w = parseFloat(wInput.value);
+    const h = parseFloat(hInput.value);
+    if(Number.isFinite(w) && Number.isFinite(h)){
+      const sw = snapSize(w);
+      const sh = snapSize(h);
+      if(sw !== w || sh !== h){
+        snapEl.textContent = t('flow.screenSize.snap', {size: formatSize(sw, sh)});
+      } else {
+        snapEl.textContent = '';
+      }
+    } else {
+      snapEl.textContent = '';
+    }
+  }
+
+  wInput.addEventListener('input', updateSnap);
+  hInput.addEventListener('input', updateSnap);
+  wInput.addEventListener('blur', function(){ this.value = snapSize(this.value).toFixed(1); updateSnap(); });
+  hInput.addEventListener('blur', function(){ this.value = snapSize(this.value).toFixed(1); updateSnap(); });
+
+  setTimeout(()=>wInput?.focus(),100);
+}
+
+function submitScreenSize(){
+  const wInput = document.getElementById('screenWidth');
+  const hInput = document.getElementById('screenHeight');
+  if(!wInput || !hInput) return;
+  let w = parseFloat(wInput.value);
+  let h = parseFloat(hInput.value);
+  if(!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return;
+  isAdvancing = true;
+  w = snapSize(w);
+  h = snapSize(h);
+  const display = formatSize(w, h);
+  document.getElementById('screenSizeInput').remove();
+  addUserMessage(display);
+  collectedNeeds.screenSize = {width:w, height:h, display};
+  advanceConversation();
+}
+
+function advanceConversation(){
+  const flow = getActiveFlow();
+  const nextStep = currentStep + 1;
+  if(nextStep >= flow.length){
+    showTyping();
+    setTimeout(()=>{
+      hideTyping();
+      isAdvancing = false;
+      addBotMessage(t('flow.complete'));
+      setTimeout(showSummary,2000);
+    },800);
+    return;
+  }
+
+  if(flow[nextStep].isContact){
+    showTyping();
+    setTimeout(()=>{
+      hideTyping();
+      currentStep = nextStep;
+      isAdvancing = false;
+      addBotMessage(flow[nextStep].question, undefined, flow[nextStep].id);
+      showContactForm();
+      updateProgress();
+    },800);
+    return;
+  }
+
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    const step = flow[nextStep];
+    currentStep = nextStep;
+    isAdvancing = false;
+    if(step.isCustom){
+      addBotMessage(step.question, undefined, step.id);
+      showCustomInput(step.placeholder||'Type your answer...');
+    } else {
+      addBotMessage(step.question, step.options, step.id);
+    }
+    updateProgress();
+  },800);
+}
+
+function isValidEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isValidPhone(phone){
+  const digits = (phone.match(/\d/g) || []).length;
+  return digits >= 8 && /^[\d\s\-+()]+$/.test(phone);
+}
+
+function showContactForm(){
+  const c = document.getElementById('chatMessages');
+  const d = document.createElement('div');
+  d.className = 'chat-contact-form';
+  d.id = 'contactForm';
+  d.style.animation = 'msgIn 0.3s ease-out 0.2s both';
+  d.innerHTML = `
+    <input type="text" id="cfName" placeholder="${t('contact.name')}" required>
+    <div class="contact-error" id="cfNameError"></div>
+    <input type="email" id="cfEmail" placeholder="${t('contact.email')}" required>
+    <div class="contact-error" id="cfEmailError"></div>
+    <input type="tel" id="cfPhone" placeholder="${t('contact.phone')}" required>
+    <div class="contact-error" id="cfPhoneError"></div>
+    <input type="text" id="cfCompany" placeholder="${t('contact.company')}">
+    <div class="contact-error" id="cfCompanyError"></div>
+    <button class="chat-contact-submit" onclick="submitContact()">${t('contact.submit')}</button>
+  `;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+  setTimeout(()=>document.getElementById('cfName')?.focus(),100);
+}
+
+function submitContact(){
+  const name = document.getElementById('cfName')?.value.trim();
+  const email = document.getElementById('cfEmail')?.value.trim();
+  const phone = document.getElementById('cfPhone')?.value.trim();
+  const company = document.getElementById('cfCompany')?.value.trim() || '';
+
+  // Clear previous errors
+  ['cfNameError','cfEmailError','cfPhoneError'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=''; });
+
+  let valid = true;
+  if(!name){
+    const el = document.getElementById('cfNameError');
+    if(el) el.textContent = t('contact.errors.name');
+    valid = false;
+  }
+  if(!email){
+    const el = document.getElementById('cfEmailError');
+    if(el) el.textContent = t('contact.errors.emailRequired');
+    valid = false;
+  } else if(!isValidEmail(email)){
+    const el = document.getElementById('cfEmailError');
+    if(el) el.textContent = t('contact.errors.emailInvalid');
+    valid = false;
+  }
+  if(!phone){
+    const el = document.getElementById('cfPhoneError');
+    if(el) el.textContent = t('contact.errors.phoneRequired');
+    valid = false;
+  } else if(!isValidPhone(phone)){
+    const el = document.getElementById('cfPhoneError');
+    if(el) el.textContent = t('contact.errors.phoneInvalid');
+    valid = false;
+  }
+
+  if(!valid){
+    const firstError = document.querySelector('.contact-error:not(:empty)');
+    if(firstError) firstError.previousElementSibling?.focus();
+    return;
+  }
+
+  isAdvancing = true;
+  collectedNeeds.name = name;
+  collectedNeeds.email = email;
+  collectedNeeds.phone = phone;
+  collectedNeeds.company = company;
+  document.getElementById('contactForm').remove();
+  addUserMessage(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}`);
+  advanceConversation();
+}
+
+function updateProgress(){
+  // Hybrid mode: options are primary; progress tracks current step in the flow.
+  // (AI free-text is supplementary, so we always show step-based progress.)
+  const flow = getActiveFlow();
+  const pct = Math.round(((currentStep+1)/flow.length)*100);
+  document.getElementById('chatProgressFill').style.width = pct+'%';
+  document.getElementById('chatProgressText').textContent = pct+'%';
+  document.getElementById('chatStepBadge').textContent = t('chat.step',{step:currentStep+1,total:flow.length});
+}
+
+// ==================== SUMMARY ====================
+function showSummary(){
+  document.getElementById('chatPanel').classList.add('hidden');
+  document.getElementById('summaryPanel').classList.remove('hidden');
+
+  // Update summary header
+  document.querySelector('.summary-header-text h4').textContent = t('summary.title');
+  document.querySelector('.summary-header-text span').textContent = t('summary.sub');
+  document.querySelector('.summary-reset').textContent = t('summary.reset');
+
+  const labels = {
+    scenario:t('summary.labels.scenario'),
+    installMethod:t('summary.labels.installMethod'),
+    screenSize:t('summary.labels.screenSize'),
+    controlSystem:t('summary.labels.controlSystem'),
+    connectionType:t('summary.labels.connectionType'),
+    viewingDistance:t('summary.labels.viewingDistance'),
+  };
+  let html = '<div class="summary-req"><h5>'+t('summary.requirements')+'</h5>';
+  Object.entries(labels).forEach(([k,l])=>{
+    let val = collectedNeeds[k];
+    if(!val) return;
+    val = dispVal(val);
+    if(!val) return;
+    html += `<div class="summary-req-item"><span class="summary-req-label">${l}:</span><span class="summary-req-value">${val}</span></div>`;
+  });
+  html += '</div>';
+
+  if(collectedNeeds.name){
+    html += '<div class="summary-contact-info"><h5>'+t('summary.contact')+'</h5>';
+    if(collectedNeeds.name) html += `<p>👤 ${collectedNeeds.name}</p>`;
+    if(collectedNeeds.email) html += `<p>📧 ${collectedNeeds.email}</p>`;
+    if(collectedNeeds.phone) html += `<p>📱 ${collectedNeeds.phone}</p>`;
+    if(collectedNeeds.company) html += `<p>🏢 ${collectedNeeds.company}</p>`;
+    html += '</div>';
+  }
+
+  html += '<div class="summary-notice">'+t('summary.notice')+'</div>';
+  html += '<div class="summary-lead-note" id="leadStatusNote" style="margin-top:0.75rem;font-weight:600;">'+leadNoteText('sending')+'</div>';
+  document.getElementById('summaryBody').innerHTML = html;
+
+  // Generate the quote via the backend brain (led-configurator)
+  renderBackendQuote();
+}
+
+/* ============================================================
+   BACKEND QUOTE  (calls led-configurator: db + selection + pricing)
+   ============================================================ */
+function renderBackendQuote(){
+  var box = document.getElementById('quoteBody');
+  var title = document.getElementById('quoteTitle');
+  if(typeof window.generateQuote !== 'function'){
+    if(title) title.textContent = '📄 Quote';
+    box.innerHTML = '<div class="quote-note warn">Quote engine not loaded in this build. Our team will prepare it manually.</div>';
+    return;
+  }
+  if(title) title.textContent = '💰 ' + t('quote.title');
+  box.innerHTML = '<div class="quote-loading"><span class="quote-spinner"></span><span>'+t('quote.loading')+'</span></div>';
+
+  // tiny delay so the loading state paints before the (synchronous) compute
+  setTimeout(function(){
+    try {
+      var res = window.generateQuote(collectedNeeds, { lang: currentLang });
+      if(!res || !res.ok){
+        box.innerHTML = '<div class="quote-note warn">⚠️ ' + (res && res.error ? res.error : 'Quote generation failed.') +
+          '<br>' + t('quote.fallback') + '</div>';
+        return;
+      }
+      var pre = document.createElement('pre');
+      pre.className = 'quote-pre';
+      pre.textContent = res.text;
+      box.innerHTML = '';
+      box.appendChild(pre);
+
+      // Auto-notify the sales team (Leo) by email — fire-and-forget.
+      // The visible confirmation is shown in #leadStatusNote (summary panel).
+      notifyLead(res);
+    } catch(e){
+      box.innerHTML = '<div class="quote-note warn">⚠️ ' + String(e && e.message || e) + '<br>' + t('quote.fallback') + '</div>';
+    }
+  }, 350);
+}
+
+/* ============================================================
+   AUTO LEAD EMAIL  (POST /api/send-email -> QQ SMTP -> Leo)
+   ============================================================ */
+function leadNoteText(state, detail){
+  // Localized on-page text for the "email sent" notice.
+  const M = {
+    sending: {en:'📧 Sending inquiry email to our team…', pt:'📧 Enviando e-mail de consulta à nossa equipe…', es:'📧 Enviando correo de consulta a nuestro equipo…', fr:'📧 Envoi du courriel de demande à notre équipe…'},
+    sent:    {en:'✅ Inquiry email sent to Leo', pt:'✅ E-mail de consulta enviado ao Leo', es:'✅ Correo de consulta enviado a Leo', fr:'✅ Courriel de demande envoyé à Leo'},
+    backup:  {en:'✅ Inquiry received — backed up for our team (email pending)', pt:'✅ Consulta recebida — salva como backup (e-mail pendente)', es:'✅ Consulta recibida — copia de seguridad (e-mail pendiente)', fr:'✅ Demande reçue — sauvegardée (e-mail en attente)'},
+    failed:  {en:'⚠️ Could not auto-send the email — our team will follow up manually.', pt:'⚠️ Não foi possível enviar o e-mail automaticamente — nossa equipe entrará em contato.', es:'⚠️ No se pudo enviar el correo automáticamente — nuestro equipo hará seguimiento.', fr:'⚠️ Envoi automatique impossible — notre équipe suivra manuellement.'}
+  };
+  const m = M[state] || M.sending;
+  let txt = m[currentLang] || m.en;
+  if((state === 'failed' || state === 'backup') && detail){
+    txt += ' (' + (currentLang === 'zh' ? '原因' : 'reason') + ': ' + detail + ')';
+  }
+  return txt;
+}
+
+/* ============================================================
+   AUTO LEAD EMAIL  (POST /api/send-email -> Resend HTTP API -> Leo)
+   Sends the customer's basics + the reference plan (filled Excel)
+   as an attachment. The on-page confirmation is shown in #leadStatusNote.
+   ============================================================ */
+function notifyLead(res){
+  const statusEl = document.getElementById('leadStatusNote');
+  const setStatus = function(state, detail){ if(statusEl) statusEl.textContent = leadNoteText(state, detail); };
+
+  // Leo (sales team) reads English — always generate an English quote for the
+  // email + Excel attachment, regardless of the customer's UI language.
+  let emailRes = res;
+  try {
+    if (typeof window.generateQuote === 'function') {
+      const en = window.generateQuote(collectedNeeds, { lang: 'en' });
+      if (en && en.ok) emailRes = en;
+    }
+  } catch (e) { /* fall back to on-screen (user-language) quote */ }
+
+  const payload = {
+    needs: collectedNeeds,
+    quoteText: emailRes ? emailRes.text : '',
+    // Send the FULL quote + rec so the server builds the filled Excel
+    // attachment itself (template is embedded in the edge function, contact
+    // info comes from the webpage).
+    quote: emailRes && emailRes.quote ? emailRes.quote : {},
+    rec: emailRes && emailRes.rec ? emailRes.rec : {}
+  };
+
+  fetch('/api/send-email', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  }).then(async function(r){
+    // Cloudflare may abort the function with a 502 HTML page (CPU/timeout limit
+    // during SMTP). Don't let that throw a JSON parse error — read it safely.
+    let j = null;
+    const ct = r.headers.get('content-type') || '';
+    if(ct.indexOf('application/json') !== -1){
+      try { j = await r.json(); } catch(e){ j = null; }
+    }
+    if(r.ok && j && j.ok){
+      // 'backup' means email was unavailable but the lead was captured via the
+      // backup webhook, so it is still safe.
+      setStatus(j.via === 'backup' ? 'backup' : 'sent', j.emailError);
+    } else {
+      let reason;
+      if (j && j.error) {
+        reason = j.error;
+      } else if (r.status === 502 && ct.indexOf('application/json') === -1) {
+        // Cloudflare returned a raw 502 HTML page instead of our JSON. That means
+        // the edge killed the function — almost always an outbound call to the email
+        // API (api.resend.com) being blocked on a custom domain (Bot Fight Mode /
+        // WAF / Zero Trust egress policy). Give an actionable hint.
+        reason = 'Cloudflare returned a 502 (not JSON): the edge blocked the outbound call to the email API (api.resend.com). ' +
+          'On a custom domain, disable Bot Fight Mode / check WAF & Zero Trust egress policy in Cloudflare; ' +
+          'or verify via https://ledovix.pages.dev.';
+      } else {
+        reason = 'server returned ' + r.status + ' (' + (ct.indexOf('application/json') !== -1 ? 'empty/invalid JSON' : 'not JSON') + ')';
+      }
+      console.error('[send-email] failed:', reason);
+      setStatus('failed', reason);
+    }
+  })
+  .catch(function(e){ console.error('[send-email] request error:', e); setStatus('failed', String(e && e.message || e || 'network/request error')); });
+}
+
+// Render a collected-needs value for display (handles option-objects
+// {label, brand, note} and screenSize {width, height, display}).
+function dispVal(v){
+  if(v && typeof v === 'object'){
+    if(v.display !== undefined) return v.display;
+    if(v.label !== undefined) return v.label;
+    return JSON.stringify(v);
+  }
+  return (v === null || v === undefined) ? '' : String(v);
+}
+
+// (Excel quotation attachment is now built server-side in
+// functions/api/quotation_xlsx.js — template embedded, contact from webpage.)
+
+// ==================== RESET ====================
+function resetAll(){
+  document.getElementById('chatPanel').classList.add('hidden');
+  document.getElementById('summaryPanel').classList.add('hidden');
+  document.getElementById('leoSidebar').classList.add('hidden');
+  document.getElementById('landscapeRight').style.opacity = '1';
+  document.getElementById('mobileFab').classList.remove('hidden');
+  document.getElementById('cardOverlay').classList.remove('hidden');
+  const modal = document.getElementById('cardModal');
+  modal.style.animation = 'none';
+  modal.offsetHeight;
+  modal.style.animation = 'cardPop 0.9s cubic-bezier(0.175,0.885,0.32,1.275) forwards';
+}
+
+// ==================== MOBILE MENU ====================
+function toggleMobileMenu(){
+  document.getElementById('navLinks').classList.toggle('mobile-open');
+}
+
+// ==================== LANGUAGE SWITCHER ====================
+const i18n = {
+  en: {
+    'nav.products':'Products','nav.solutions':'Solutions','nav.about':'About','nav.cta':'Get Free Quote',
+    'hero.badge':'✨ AI-Powered LED Solutions',
+    'hero.title1':'Your Vision,','hero.title2':'Brilliantly Displayed',
+    'hero.desc':'Professional LED display solutions for indoor, outdoor, and rental applications. From consultation to installation — we make your project shine.',
+    'hero.btn1':'💬 Start Free Consultation →','hero.btn2':'Explore Products ↓',
+    'hero.stat1':'Projects Delivered','hero.stat2':'Countries Served','hero.stat3':'Client Satisfaction',
+    'products.title':'Our Product Range','products.sub':'From fine-pitch indoor to rugged outdoor — full spectrum LED technology',
+    'features.title':'Why <span>LEDOVIX</span>?','features.sub':"We're not just selling screens — we're delivering peace of mind.",
+    'solutions.title':'Solutions by <span>Scenario</span>','solutions.sub':'Every environment has unique requirements. We tailor each solution to your specific needs.',
+    'card.role':'Senior LED Solutions Consultant','card.btn':'Start Consultation →','card.hint':'Click to chat about your LED project',
+    'leo.role':'Senior LED Solutions Consultant','leo.desc':"I'm here to understand your project needs and find the perfect LED display solution for you.",
+    'summary.title':'Needs Collected','summary.sub':'Requirements collected successfully',
+    'summary.labels.scenario':'Usage Scenario','summary.labels.installMethod':'Installation Method',
+    'summary.labels.screenSize':'Screen Dimensions (W×H)','summary.labels.controlSystem':'Control System','summary.labels.connectionType':'Connection Type','summary.labels.viewingDistance':'Viewing Distance',
+    'summary.requirements':'📋 Customer Requirements','summary.contact':'📞 Contact Info',
+    'summary.notice':'⚡ The quote will be generated and sent to your email. Our team will follow up within 24 hours.',
+    'summary.reset':'← Start New Consultation',
+    'quote.title':'Your Instant Quote','quote.loading':'Our engine is configuring your LED display…',
+    'quote.fallback':'Our team will prepare a detailed quote and email it to you.',
+    'chat.online':'Online · LED Consultant','chat.step':'Step {step}/{total}','chat.inputPlaceholder':'If you have any other idea, please key in below.','gate.title':'Protected Access','gate.sub':'Please enter the access password to open the consultant.',
+    'contact.name':'Your Name *','contact.email':'Email Address *','contact.phone':'Phone Number *','contact.company':'Company Name',
+    'contact.submit':'Submit & Get Quote →',
+    'contact.errors.name':'Please enter your name.',
+    'contact.errors.emailRequired':'Email is required.',
+    'contact.errors.emailInvalid':'Please enter a valid email address.',
+    'contact.errors.phoneRequired':'Phone number is required.',
+    'contact.errors.phoneInvalid':'Please enter a valid phone number.',
+    'flow.scenario.q':"Where will this screen be used?",
+    'flow.scenario.o1':'🏢 Indoor','flow.scenario.o2':'🌤️ Outdoor',
+    'flow.screenType.q':'Got it. What type of LED display are you looking for?',
+    'flow.screenType.o1':'📺 Fixed installation (wall-mounted, embedded)',
+    'flow.screenType.o2':'🎪 Rental / Staging (quick setup, frequent teardown)',
+    'flow.screenType.o3':'🏟️ Outdoor billboard / Large signage',
+    'flow.installMethod.q':'Great. How do you plan to install the display?',
+    'flow.installMethod.o1':'🔩 Fixed installation (wall-mounted, embedded)',
+    'flow.installMethod.o2':'🦶 Floor-standing (mobile stand, ground support)',
+    'flow.screenSize.q':"What screen size do you need? Pick a standard size below, or choose “Custom size” to enter your own.",
+    'flow.screenSize.ph':'e.g. 4m × 3m, or 6m wide × 4m high',
+    'flow.screenSize.width':'Width (m)',
+    'flow.screenSize.height':'Height (m)',
+    'flow.screenSize.snap':'Snapped to standard size: {size}',
+    'flow.screenSize.custom':'✏️ Custom size (enter W × H)',
+    'flow.controlSystem.q':'Which control system do you prefer?',
+    'flow.controlSystem.o1':'Novastar','flow.controlSystem.o2':'Huidu','flow.controlSystem.o3':'Colorlight',
+    'flow.controlSystem.o1note':'Market leader — widest range, best for fine-pitch & rental, strong global support',
+    'flow.controlSystem.o2note':'Cost-effective async controllers — popular for fixed install & signage',
+    'flow.controlSystem.o3note':'Strong in rental / staging & video processing — great value',
+    'flow.connection.q':'Hard-wired or soft (modular) connection?',
+    'flow.connection.o1':'🔗 Hard-wired connection',
+    'flow.connection.o1note':'Lower cost · very stable signal · best for fixed installations',
+    'flow.connection.o2':'🔌 Soft / modular connection',
+    'flow.connection.o2note':'Flexible · quick to maintain/swap · best for rental & staging',
+    'flow.viewingDistance.q':"Last question — how far away will your audience typically be from the screen? This sets the optimal pixel pitch.",
+    'flow.viewingDistance.o1':'🔍 Very close (< 2m) · pitch P1.2–P1.8',
+    'flow.viewingDistance.o2':'📏 Close (2–5m) · pitch P1.8–P2.5',
+    'flow.viewingDistance.o3':'🪟 Medium (5–10m) · pitch P2.5–P4',
+    'flow.viewingDistance.o4':'🔭 Far (10–20m) · pitch P5–P8',
+    'flow.viewingDistance.o5':'🏟️ Very far (20m+) · pitch P10+',
+    'flow.customOption':'✍️ Other (type your answer)',
+    'flow.customPlaceholder':'Type your answer here…',
+    'flow.contact.q':"Perfect! I now have all the technical details I need. Could you share your contact info so I can send you the tailored quote?",
+    'flow.complete':"Thank you so much! 🎉 I've gathered everything I need. I'll now prepare a tailored LED display solution and quote for you. You'll receive it shortly!",
+    'footer.desc':'Professional LED display solutions provider. Making your vision brilliantly displayed.',
+    'footer.products':'Products','footer.company':'Company','footer.contact':'Contact',
+  },
+  es: {
+    'nav.products':'Productos','nav.solutions':'Soluciones','nav.about':'Nosotros','nav.cta':'Cotización Gratis',
+    'hero.badge':'✨ Soluciones LED con IA',
+    'hero.title1':'Tu Visión,','hero.title2':'Brillantemente Mostrada',
+    'hero.desc':'Soluciones profesionales de pantallas LED para aplicaciones interiores, exteriores y de alquiler. Desde la consultoría hasta la instalación — hacemos brillar tu proyecto.',
+    'hero.btn1':'💬 Consulta Gratuita →','hero.btn2':'Explorar Productos ↓',
+    'hero.stat1':'Proyectos Entregados','hero.stat2':'Países Atendidos','hero.stat3':'Satisfacción',
+    'products.title':'Nuestros Productos','products.sub':'Desde interiores de alta definición hasta exteriores robustos — tecnología LED completa',
+    'features.title':'¿Por qué <span>LEDOVIX</span>?','features.sub':'No solo vendemos pantallas — ofrecemos tranquilidad.',
+    'solutions.title':'Soluciones por <span>Escenario</span>','solutions.sub':'Cada entorno tiene requisitos únicos. Adaptamos cada solución a tus necesidades.',
+    'card.role':'Consultor Senior de Soluciones LED','card.btn':'Iniciar Consulta →','card.hint':'Haz clic para hablar sobre tu proyecto LED',
+    'leo.role':'Consultor Senior de Soluciones LED','leo.desc':'Estoy aquí para entender las necesidades de tu proyecto y encontrar la solución LED perfecta.',
+    'summary.title':'Necesidades Recopiladas','summary.sub':'Requisitos recopilados con éxito',
+    'summary.labels.scenario':'Escenario de Uso','summary.labels.installMethod':'Método de Instalación',
+    'summary.labels.screenSize':'Dimensiones (An×Al)','summary.labels.controlSystem':'Sistema de Control','summary.labels.connectionType':'Conexión','summary.labels.viewingDistance':'Distancia de Visionado',
+    'summary.requirements':'📋 Requisitos del Cliente','summary.contact':'📞 Información de Contacto',
+    'summary.notice':'⚡ La cotización será generada y enviada a tu correo. Nuestro equipo te contactará en 24 horas.',
+    'summary.reset':'← Nueva Consulta',
+    'quote.title':'Tu Cotización Instantánea','quote.loading':'Nuestro motor está configurando tu pantalla LED…',
+    'quote.fallback':'Nuestro equipo preparará un presupuesto detallado y te lo enviará por correo.',
+    'chat.online':'En línea · Consultor LED','chat.step':'Paso {step}/{total}','chat.inputPlaceholder':'Si tienes otra idea, escríbela aquí.','gate.title':'Acceso protegido','gate.sub':'Introduce la contraseña de acceso para abrir el consultor.',
+    'contact.name':'Tu Nombre *','contact.email':'Correo Electrónico *','contact.phone':'Teléfono *','contact.company':'Empresa',
+    'contact.submit':'Enviar y Obtener Cotización →',
+    'contact.errors.name':'Por favor ingresa tu nombre.',
+    'contact.errors.emailRequired':'El correo electrónico es obligatorio.',
+    'contact.errors.emailInvalid':'Por favor ingresa un correo electrónico válido.',
+    'contact.errors.phoneRequired':'El teléfono es obligatorio.',
+    'contact.errors.phoneInvalid':'Por favor ingresa un número de teléfono válido.',
+    'flow.scenario.q':'¿Dónde se usará esta pantalla?',
+    'flow.scenario.o1':'🏢 Interior','flow.scenario.o2':'🌤️ Exterior','flow.screenType.q':'Entendido. ¿Qué tipo de pantalla LED buscas?','flow.screenType.o1':'📺 Instalación fija (montaje en pared, empotrado)','flow.screenType.o2':'🎪 Alquiler / Escenario (montaje rápido, desmontaje frecuente)','flow.screenType.o3':'🏟️ Valla publicitaria exterior / Gran cartel',
+    'flow.installMethod.q':'Genial. ¿Cómo planeas instalar la pantalla?',
+    'flow.installMethod.o1':'🔩 Instalación fija (montaje en pared, empotrado)',
+    'flow.installMethod.o2':'🦶 De pie (soporte móvil, base en el suelo)',
+    'flow.screenSize.q':'¿Qué tamaño de pantalla necesitas? Elige un tamaño estándar abajo, o “Tamaño personalizado” para introducir el tuyo.',
+    'flow.screenSize.ph':'ej. 4m × 3m, o 6m de ancho × 4m de alto',
+    'flow.screenSize.width':'Ancho (m)',
+    'flow.screenSize.height':'Alto (m)',
+    'flow.screenSize.snap':'Ajustado a tamaño estándar: {size}',
+    'flow.screenSize.custom':'✏️ Tamaño personalizado (ancho × alto)',
+    'flow.controlSystem.q':'¿Qué sistema de control prefieres?',
+    'flow.controlSystem.o1':'Novastar','flow.controlSystem.o2':'Huidu','flow.controlSystem.o3':'Colorlight',
+    'flow.controlSystem.o1note':'Líder de mercado — gama más amplia, ideal para paso fino y alquiler, gran soporte global',
+    'flow.controlSystem.o2note':'Controladoras asíncronas económicas — populares en instalación fija y señalización',
+    'flow.controlSystem.o3note':'Fuerte en alquiler / escenarios y procesamiento de vídeo — gran relación calidad-precio',
+    'flow.connection.q':'¿Conexión cableada (rígida) o modular (blanda)?',
+    'flow.connection.o1':'🔗 Conexión cableada (rígida)',
+    'flow.connection.o1note':'Menor coste · señal muy estable · ideal para instalaciones fijas',
+    'flow.connection.o2':'🔌 Conexión modular (blanda)',
+    'flow.connection.o2note':'Flexible · fácil de mantener/cambiar · ideal para alquiler y escenarios',
+    'flow.viewingDistance.q':'Última pregunta — ¿a qué distancia estará tu audiencia? Esto define el pixel pitch óptimo.',
+    'flow.viewingDistance.o1':'🔍 Muy cerca (< 2m) · pitch P1.2–P1.8',
+    'flow.viewingDistance.o2':'📏 Cerca (2-5m) · pitch P1.8–P2.5',
+    'flow.viewingDistance.o3':'🪟 Medio (5-10m) · pitch P2.5–P4',
+    'flow.viewingDistance.o4':'🔭 Lejos (10-20m) · pitch P5–P8',
+    'flow.viewingDistance.o5':'🏟️ Muy lejos (20m+) · pitch P10+',
+    'flow.contact.q':'¡Perfecto! Ya tengo todos los detalles técnicos. ¿Podrías compartir tus datos de contacto para enviarte la cotización personalizada?',
+    'flow.customOption':'✍️ Otro (escribe tu respuesta)',
+    'flow.customPlaceholder':'Escribe tu respuesta aquí…',
+    'flow.complete':'¡Muchas gracias! 🎉 He reunido todo lo necesario. Ahora prepararé una solución LED personalizada y te la enviaré pronto.',
+    'footer.desc':'Proveedor profesional de soluciones de pantallas LED. Haciendo brillar tu visión.',
+    'footer.products':'Productos','footer.company':'Empresa','footer.contact':'Contacto',
+  },
+  pt: {
+    'nav.products':'Produtos','nav.solutions':'Soluções','nav.about':'Sobre','nav.cta':'Orçamento Grátis',
+    'hero.badge':'✨ Soluções LED com IA',
+    'hero.title1':'Sua Visão,','hero.title2':'Brilhantemente Exibida',
+    'hero.desc':'Soluções profissionais de painéis LED para aplicações internas, externas e de aluguel. Da consultoria à instalação — fazemos seu projeto brilhar.',
+    'hero.btn1':'💬 Consultoria Gratuita →','hero.btn2':'Explorar Produtos ↓',
+    'hero.stat1':'Projetos Entregues','hero.stat2':'Países Atendidos','hero.stat3':'Satisfação',
+    'products.title':'Nossos Produtos','products.sub':'De interiores finos a exteriores robustos — tecnologia LED completa',
+    'features.title':'Por que <span>LEDOVIX</span>?','features.sub':'Não vendemos apenas telas — entregamos tranquilidade.',
+    'solutions.title':'Soluções por <span>Cenário</span>','solutions.sub':'Cada ambiente tem requisitos únicos. Adaptamos cada solução às suas necessidades.',
+    'card.role':'Consultor Sênior de Soluções LED','card.btn':'Iniciar Consulta →','card.hint':'Clique para falar sobre seu projeto LED',
+    'leo.role':'Consultor Sênior de Soluções LED','leo.desc':'Estou aqui para entender as necessidades do seu projeto e encontrar a solução LED perfeita.',
+    'summary.title':'Necessidades Coletadas','summary.sub':'Requisitos coletados com sucesso',
+    'summary.labels.scenario':'Cenário de Uso','summary.labels.installMethod':'Método de Instalação',
+    'summary.labels.screenSize':'Dimensões (L×A)','summary.labels.controlSystem':'Sistema de Controle','summary.labels.connectionType':'Conexão','summary.labels.viewingDistance':'Distância de Visualização',
+    'summary.requirements':'📋 Requisitos do Cliente','summary.contact':'📞 Informações de Contato',
+    'summary.notice':'⚡ O orçamento será gerado e enviado para seu e-mail. Nossa equipe fará o acompanhamento em 24 horas.',
+    'summary.reset':'← Nova Consulta',
+    'quote.title':'Sua Cotação Instantânea','quote.loading':'Nosso motor está configurando seu painel LED…',
+    'quote.fallback':'Nossa equipe preparará uma cotação detalhada e enviará por e-mail.',
+    'chat.online':'Online · Consultor LED','chat.step':'Passo {step}/{total}','chat.inputPlaceholder':'Se tiver outra ideia, digite abaixo.','gate.title':'Acesso protegido','gate.sub':'Digite a senha de acesso para abrir o consultor.',
+    'contact.name':'Seu Nome *','contact.email':'E-mail *','contact.phone':'Telefone *','contact.company':'Empresa',
+    'contact.submit':'Enviar e Receber Orçamento →',
+    'contact.errors.name':'Por favor, insira seu nome.',
+    'contact.errors.emailRequired':'O e-mail é obrigatório.',
+    'contact.errors.emailInvalid':'Por favor, insira um e-mail válido.',
+    'contact.errors.phoneRequired':'O telefone é obrigatório.',
+    'contact.errors.phoneInvalid':'Por favor, insira um telefone válido.',
+    'flow.scenario.q':'Onde esta tela será usada?',
+    'flow.scenario.o1':'🏢 Interior','flow.scenario.o2':'🌤️ Exterior','flow.screenType.q':'Entendi. Que tipo de tela LED você procura?','flow.screenType.o1':'📺 Instalação fixa (montagem na parede, embutida)','flow.screenType.o2':'🎪 Aluguel / Palco (montagem rápida, desmontagem frequente)','flow.screenType.o3':'🏟️ Painel publicitário externo / Grande letreiro',
+    'flow.installMethod.q':'Ótimo. Como você planeja instalar o painel?',
+    'flow.installMethod.o1':'🔩 Instalação fixa (montagem na parede, embutido)',
+    'flow.installMethod.o2':'🦶 De chão (suporte móvel, base no solo)',
+    'flow.screenSize.q':'Qual tamanho de tela você precisa? Escolha um tamanho padrão abaixo, ou “Tamanho personalizado” para inserir o seu.',
+    'flow.screenSize.ph':'ex. 4m × 3m, ou 6m de largura × 4m de altura',
+    'flow.screenSize.width':'Largura (m)',
+    'flow.screenSize.height':'Altura (m)',
+    'flow.screenSize.snap':'Ajustado ao tamanho padrão: {size}',
+    'flow.screenSize.custom':'✏️ Tamanho personalizado (largura × altura)',
+    'flow.controlSystem.q':'Qual sistema de controle você prefere?',
+    'flow.controlSystem.o1':'Novastar','flow.controlSystem.o2':'Huidu','flow.controlSystem.o3':'Colorlight',
+    'flow.controlSystem.o1note':'Líder de mercado — maior variedade, melhor para passo fino e locação, forte suporte global',
+    'flow.controlSystem.o2note':'Controladoras assíncronas custo-efetivas — populares em instalação fixa e sinalização',
+    'flow.controlSystem.o3note':'Forte em locação / palco e processamento de vídeo — ótimo custo-benefício',
+    'flow.connection.q':'Conexão cabeada (rígida) ou modular (flexível)?',
+    'flow.connection.o1':'🔗 Conexão cabeada (rígida)',
+    'flow.connection.o1note':'Menor custo · sinal muito estável · ideal para instalações fixas',
+    'flow.connection.o2':'🔌 Conexão modular (flexível)',
+    'flow.connection.o2note':'Flexível · fácil manutenção/troca · ideal para aluguel e eventos',
+    'flow.viewingDistance.q':'Última pergunta — a que distância seu público estará da tela? Isso define o pixel pitch ideal.',
+    'flow.viewingDistance.o1':'🔍 Muito perto (< 2m) · pitch P1.2–P1.8',
+    'flow.viewingDistance.o2':'📏 Perto (2-5m) · pitch P1.8–P2.5',
+    'flow.viewingDistance.o3':'🪟 Médio (5-10m) · pitch P2.5–P4',
+    'flow.viewingDistance.o4':'🔭 Longe (10-20m) · pitch P5–P8',
+    'flow.viewingDistance.o5':'🏟️ Muito longe (20m+) · pitch P10+',
+    'flow.contact.q':'Perfeito! Agora tenho todos os detalhes técnicos. Poderia compartilhar seus dados de contato para eu enviar o orçamento personalizado?',
+    'flow.customOption':'✍️ Outro (escreva sua resposta)',
+    'flow.customPlaceholder':'Escreva sua resposta aqui…',
+    'flow.complete':'Muito obrigado! 🎉 Reuni tudo que preciso. Vou preparar uma solução LED personalizada e enviar para você em breve.',
+    'footer.desc':'Fornecedor profissional de soluções de painéis LED. Fazendo sua visão brilhar.',
+    'footer.products':'Produtos','footer.company':'Empresa','footer.contact':'Contato',
+  },
+  fr: {
+    'nav.products':'Produits','nav.solutions':'Solutions','nav.about':'À propos','nav.cta':'Devis Gratuit',
+    'hero.badge':'✨ Solutions LED par IA',
+    'hero.title1':'Votre Vision,','hero.title2':'Brillamment Affichée',
+    'hero.desc':'Solutions professionnelles d\'écrans LED pour applications intérieures, extérieures et de location. De la consultation à l\'installation — nous faisons briller votre projet.',
+    'hero.btn1':'💬 Consultation Gratuite →','hero.btn2':'Explorer les Produits ↓',
+    'hero.stat1':'Projets Livrés','hero.stat2':'Pays Desservis','hero.stat3':'Satisfaction Client',
+    'products.title':'Notre Gamme de Produits','products.sub':'De l\'intérieur haute définition à l\'extérieur robuste — technologie LED complète',
+    'features.title':'Pourquoi <span>LEDOVIX</span>?','features.sub':'Nous ne vendons pas seulement des écrans — nous offrons la tranquillité d\'esprit.',
+    'solutions.title':'Solutions par <span>Scénario</span>','solutions.sub':'Chaque environnement a des exigences uniques. Nous adaptons chaque solution à vos besoins.',
+    'card.role':'Consultant Senior Solutions LED','card.btn':'Démarrer la Consultation →','card.hint':'Cliquez pour parler de votre projet LED',
+    'leo.role':'Consultant Senior Solutions LED','leo.desc':'Je suis là pour comprendre les besoins de votre projet et trouver la solution LED parfaite.',
+    'summary.title':'Besoins Collectés','summary.sub':'Exigences collectées avec succès',
+    'summary.labels.scenario':'Scénario d\'Utilisation','summary.labels.installMethod':'Méthode d\'Installation',
+    'summary.labels.screenSize':'Dimensions (L×H)','summary.labels.controlSystem':'Système de Contrôle','summary.labels.connectionType':'Connexion','summary.labels.viewingDistance':'Distance de Visionnage',
+    'summary.requirements':'📋 Exigences du Client','summary.contact':'📞 Coordonnées',
+    'summary.notice':'⚡ Le devis sera généré et envoyé à votre e-mail. Notre équipe vous contactera sous 24 heures.',
+    'summary.reset':'← Nouvelle Consultation',
+    'quote.title':'Votre Devis Instantané','quote.loading':'Notre moteur configure votre écran LED…',
+    'quote.fallback':'Notre équipe préparera un devis détaillé et vous l’enverra par e-mail.',
+    'chat.online':'En ligne · Consultant LED','chat.step':'Étape {step}/{total}','chat.inputPlaceholder':'Si vous avez une autre idée, écrivez-la ci-dessous.','gate.title':'Accès protégé','gate.sub':'Veuillez saisir le mot de passe pour ouvrir le consultant.',
+    'contact.name':'Votre Nom *','contact.email':'Adresse E-mail *','contact.phone':'Téléphone *','contact.company':'Entreprise',
+    'contact.submit':'Envoyer et Recevoir le Devis →',
+    'contact.errors.name':'Veuillez saisir votre nom.',
+    'contact.errors.emailRequired':'L\'e-mail est requis.',
+    'contact.errors.emailInvalid':'Veuillez saisir une adresse e-mail valide.',
+    'contact.errors.phoneRequired':'Le téléphone est requis.',
+    'contact.errors.phoneInvalid':'Veuillez saisir un numéro de téléphone valide.',
+    'flow.scenario.q':'Où cet écran sera-t-il installé ?',
+    'flow.scenario.o1':'🏢 Intérieur','flow.scenario.o2':'🌤️ Extérieur','flow.screenType.q':'Compris. Quel type d\'écran LED recherchez-vous ?','flow.screenType.o1':'📺 Installation fixe (montage mural, encastré)','flow.screenType.o2':'🎪 Location / Scène (montage rapide, démontage fréquent)','flow.screenType.o3':'🏟️ Panneau d\'affichage extérieur / Grande enseigne',
+    'flow.installMethod.q':'Très bien. Comment prévoyez-vous d\'installer l\'écran ?',
+    'flow.installMethod.o1':'🔩 Installation fixe (montage mural, encastré)',
+    'flow.installMethod.o2':'🦶 Sur pied (support mobile, base au sol)',
+    'flow.screenSize.q':'Quelle taille d\'écran faut-il ? Choisissez une taille standard ci-dessous, ou « Taille personnalisée » pour saisir la vôtre.',
+    'flow.screenSize.ph':'ex. 4m × 3m, ou 6m de large × 4m de haut',
+    'flow.screenSize.width':'Largeur (m)',
+    'flow.screenSize.height':'Hauteur (m)',
+    'flow.screenSize.snap':'Ajusté à la taille standard : {size}',
+    'flow.screenSize.custom':'✏️ Taille personnalisée (largeur × hauteur)',
+    'flow.controlSystem.q':'Quel système de contrôle préférez-vous ?',
+    'flow.controlSystem.o1':'Novastar','flow.controlSystem.o2':'Huidu','flow.controlSystem.o3':'Colorlight',
+    'flow.controlSystem.o1note':'Leader du marché — plus large gamme, idéal pour pitch fin et location, support mondial solide',
+    'flow.controlSystem.o2note':'Contrôleurs asynchrones économiques — populaires en installation fixe et signalétique',
+    'flow.controlSystem.o3note':'Fort en location / scène et traitement vidéo — excellent rapport qualité-prix',
+    'flow.connection.q':'Connexion filaire (rigide) ou modulaire (souple) ?',
+    'flow.connection.o1':'🔗 Connexion filaire (rigide)',
+    'flow.connection.o1note':'Coût plus bas · signal très stable · idéal pour installations fixes',
+    'flow.connection.o2':'🔌 Connexion modulaire (souple)',
+    'flow.connection.o2note':'Flexible · entretien/échange rapide · idéal pour location & événements',
+    'flow.viewingDistance.q':'Dernière question — à quelle distance votre public sera-t-il de l\'écran ? Cela définit le pas de pixel optimal.',
+    'flow.viewingDistance.o1':'🔍 Très proche (< 2m) · pas P1.2–P1.8',
+    'flow.viewingDistance.o2':'📏 Proche (2-5m) · pas P1.8–P2.5',
+    'flow.viewingDistance.o3':'🪟 Moyen (5-10m) · pas P2.5–P4',
+    'flow.viewingDistance.o4':'🔭 Loin (10-20m) · pas P5–P8',
+    'flow.viewingDistance.o5':'🏟️ Très loin (20m+) · pas P10+',
+    'flow.contact.q':'Parfait ! J\'ai maintenant tous les détails techniques. Pourriez-vous partager vos coordonnées pour que je vous envoie le devis personnalisé ?',
+    'flow.customOption':'✍️ Autre (écrivez votre réponse)',
+    'flow.customPlaceholder':'Écrivez votre réponse ici…',
+    'flow.complete':'Merci beaucoup ! 🎉 J\'ai rassemblé tout ce dont j\'ai besoin. Je vais préparer une solution LED personnalisée et vous l\'envoyer bientôt.',
+    'footer.desc':'Fournisseur professionnel de solutions d\'écrans LED. Faisant briller votre vision.',
+    'footer.products':'Produits','footer.company':'Entreprise','footer.contact':'Contact',
+  },
+};
+
+const langLabels = {en:'English',es:'Español',pt:'Português',fr:'Français'};
+const langFlags = {en:'EN',es:'ES',pt:'PT',fr:'FR'};
+let currentLang = 'en';
+
+function switchLang(lang){
+  currentLang = lang;
+  document.getElementById('langCurrentLabel').textContent = langLabels[lang];
+  document.getElementById('langFlag').textContent = langFlags[lang];
+  document.getElementById('langFlag').className = 'lang-flag '+lang;
+  document.querySelectorAll('.lang-option').forEach(o=>o.classList.toggle('active',o.dataset.lang===lang));
+  document.getElementById('langDropdown').classList.remove('show');
+  document.getElementById('langCurrent').classList.remove('open');
+  applyTranslations();
+  // If chat is active, refresh the current bot question in new language
+  refreshChatLanguage();
+}
+
+function refreshChatLanguage(){
+  // Update chat header
+  const headerSpan = document.querySelector('.chat-header-info span');
+  if(headerSpan) headerSpan.textContent = t('chat.online');
+
+  if(!document.getElementById('chatPanel').classList.contains('hidden') && chatMessages.length > 0){
+    // Hybrid mode: don't modify conversation history — AI messages stay as-is.
+    // But update the input placeholder and progress.
+    if(AI_CONFIG.enabled && !fallbackActive){
+      updateProgress();
+      // Refresh input placeholder to match new language
+      const input = document.getElementById('chatTextInput');
+      if(input && !input.disabled) input.placeholder = t('chat.inputPlaceholder') || 'If you have any other idea, please key in below.';
+      // Translate the WHOLE existing conversation (incl. past messages) into the new language
+      translateConversation();
+      return;
+    }
+
+    // Classic mode: refresh bot messages from localized flow
+    const flow = getActiveFlow();
+
+    // 1) Refresh ALL historical bot messages — not just the current step
+    chatMessages.forEach(msg => {
+      if(msg.role !== 'bot' || !msg.stepId) return;
+      const step = flow.find(s => s.id === msg.stepId);
+      if(step){
+        msg.content = step.question;
+        if(step.options) msg.options = step.options;
+      }
+    });
+    // Also refresh the final "complete" message (no stepId)
+    chatMessages.forEach(msg => {
+      if(msg.role === 'bot' && !msg.stepId && msg.content.indexOf('LED') > -1){
+        msg.content = t('flow.complete');
+      }
+    });
+    renderMessages();
+
+    // 2) Rebuild the CURRENT step's input/control area
+    if(currentStep < flow.length){
+      const step = flow[currentStep];
+      if(step.id === 'screenSize'){
+        const oldW = document.getElementById('screenWidth')?.value || '';
+        const oldH = document.getElementById('screenHeight')?.value || '';
+        const existing = document.getElementById('screenSizeInput');
+        if(existing) existing.remove();
+        showScreenSizeInput();
+        if(oldW) document.getElementById('screenWidth').value = oldW;
+        if(oldH) document.getElementById('screenHeight').value = oldH;
+      } else if(step.isCustom){
+        const input = document.getElementById('customInputField');
+        if(input && step.placeholder) input.placeholder = step.placeholder;
+      } else if(step.isContact){
+        const existing = document.getElementById('contactForm');
+        if(existing) existing.remove();
+        showContactForm();
+      }
+    }
+    updateProgress();
+  }
+}
+
+// ---- AI-mode: re-translate the ENTIRE conversation when language switches ----
+// In AI/Leo mode the chat is free-form, so the only way to localize past
+// messages is to ask the LLM to translate the whole transcript at once.
+async function translateConversation(){
+  // Don't translate while Leo is mid-reply — renderMessages() would wipe the
+  // in-progress streaming bubble. The next language switch (when idle) will apply it.
+  if(isAIProcessing) return;
+  if(chatMessages.length === 0) return;
+
+  const transcript = chatMessages.map(m => ({
+    role: m.role === 'bot' ? 'assistant' : 'user',
+    content: m.content
+  }));
+
+  const input = document.getElementById('chatTextInput');
+  if(input && !input.disabled) input.placeholder = 'Translating…';
+
+  const translated = await requestTranslation(transcript, langLabels[currentLang] || currentLang);
+
+  if(input && !input.disabled) input.placeholder = t('chat.inputPlaceholder') || 'If you have any other idea, please key in below.';
+
+  if(!translated){
+    // Translation failed — keep the original messages, don't break the UI.
+    console.warn('[translate] failed; conversation kept as-is');
+    return;
+  }
+
+  chatMessages.forEach((m, i) => {
+    if(translated[i] && typeof translated[i].content === 'string' && translated[i].content.trim()){
+      m.content = translated[i].content;
+    }
+  });
+
+  // Keep the LLM context (apiMessages) in sync so future replies stay in the new language.
+  apiMessages = chatMessages.map(m => ({
+    role: m.role === 'bot' ? 'assistant' : 'user',
+    content: m.content
+  }));
+
+  renderMessages();
+  updateProgress();
+}
+
+async function requestTranslation(transcript, targetLangName){
+  const system =
+    `You are a professional translator for a LED display sales chatbot. ` +
+    `Translate EVERY message in the conversation below into ${targetLangName}. ` +
+    `Keep the exact same number of messages, order, and the "role" of each ` +
+    `("user" = the customer, "assistant" = the sales assistant Leo). ` +
+    `Preserve numbers, dimensions, product names, and email/phone values exactly. ` +
+    `Output ONLY a JSON array (no markdown fences) in this shape: ` +
+    `[{"role":"user","content":"..."},{"role":"assistant","content":"..."}]. ` +
+    `Do not add, remove, merge, or add commentary.`;
+  const messages = [
+    {role:'system', content: system},
+    {role:'user', content: JSON.stringify(transcript)}
+  ];
+
+  let text;
+  try {
+    text = await callQwenJSON(messages);
+  } catch(e){
+    console.error('[translate] API error', e);
+    return null;
+  }
+
+  try {
+    const m = text.match(/\[[\s\S]*\]/);
+    if(!m) return null;
+    const arr = JSON.parse(m[0]);
+    if(!Array.isArray(arr) || arr.length !== transcript.length) return null;
+    return arr;
+  } catch(e){
+    console.error('[translate] parse error', e);
+    return null;
+  }
+}
+
+// Non-streaming sibling of callQwenAPI — used when we need a clean JSON reply.
+async function callQwenJSON(messages){
+  const headers = {'Content-Type':'application/json'};
+  if(AI_CONFIG.apiKey) headers['Authorization'] = `Bearer ${AI_CONFIG.apiKey}`;
+
+  const response = await fetch(AI_CONFIG.endpoint, {
+    method:'POST',
+    headers,
+    body: JSON.stringify({
+      model: AI_CONFIG.model,
+      messages,
+      stream: false,
+      temperature: 0.3,
+      max_tokens: 2000,
+    }),
+    signal: AbortSignal.timeout(30000),
+  });
+
+  if(!response.ok){
+    const errText = await response.text();
+    throw new Error(`API ${response.status}: ${errText.substring(0,200)}`);
+  }
+
+  const data = await response.json();
+  return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+}
+
+function toggleLangDropdown(){
+  const dd = document.getElementById('langDropdown');
+  const btn = document.getElementById('langCurrent');
+  dd.classList.toggle('show');
+  btn.classList.toggle('open');
+}
+
+// Close dropdown on outside click
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#langSwitcher')){
+    document.getElementById('langDropdown').classList.remove('show');
+    document.getElementById('langCurrent').classList.remove('open');
+  }
+});
+
+function t(key,params){
+  let val = (i18n[currentLang] && i18n[currentLang][key]) || i18n['en'][key] || key;
+  if(params){
+    Object.entries(params).forEach(([k,v])=>{val=val.replace(`{${k}}`,v)});
+  }
+  return val;
+}
+
+function applyTranslations(){
+  // Data-i18n attributes
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    if(el.tagName==='INPUT' && el.type==='text'||el.tagName==='INPUT'&&el.type==='email'||el.tagName==='INPUT'&&el.type==='tel'){
+      el.placeholder = t(key);
+    } else {
+      el.textContent = t(key);
+    }
+  });
+
+  // Hero
+  const heroBadge = document.querySelector('.left-badge');
+  if(heroBadge) heroBadge.textContent = t('hero.badge');
+  const heroH1 = document.querySelector('.left-content h1');
+  if(heroH1) heroH1.innerHTML = t('hero.title1')+'<br><span class="brand">'+t('hero.title2')+'</span>';
+  const heroP = document.querySelector('.left-content p');
+  if(heroP) heroP.textContent = t('hero.desc');
+  const heroBtns = document.querySelectorAll('.left-buttons button');
+  if(heroBtns[0]) heroBtns[0].innerHTML = t('hero.btn1');
+  if(heroBtns[1]) heroBtns[1].textContent = t('hero.btn2');
+  const stats = document.querySelectorAll('.left-stat-label');
+  if(stats[0]) stats[0].textContent = t('hero.stat1');
+  if(stats[1]) stats[1].textContent = t('hero.stat2');
+  if(stats[2]) stats[2].textContent = t('hero.stat3');
+
+  // Products
+  const prodTitle = document.querySelector('.right-content h2');
+  if(prodTitle) prodTitle.textContent = t('products.title');
+  const prodSub = document.querySelector('.right-content > p');
+  if(prodSub) prodSub.textContent = t('products.sub');
+
+  // Features
+  const featTitle = document.querySelector('#about .section-title');
+  if(featTitle) featTitle.innerHTML = t('features.title');
+  const featSub = document.querySelector('#about .section-sub');
+  if(featSub) featSub.textContent = t('features.sub');
+
+  // Solutions
+  const solTitle = document.querySelector('#solutions .section-title');
+  if(solTitle) solTitle.innerHTML = t('solutions.title');
+  const solSub = document.querySelector('#solutions .section-sub');
+  if(solSub) solSub.textContent = t('solutions.sub');
+
+  // Card
+  const cardRole = document.querySelector('.card-role');
+  if(cardRole) cardRole.textContent = t('card.role');
+  const cardBtn = document.querySelector('.card-start-btn');
+  if(cardBtn) cardBtn.innerHTML = t('card.btn');
+  const cardHint = document.querySelector('.card-hint');
+  if(cardHint) cardHint.textContent = t('card.hint');
+
+  // Leo sidebar
+  const leoRole = document.querySelector('.leo-sidebar .role');
+  if(leoRole) leoRole.textContent = t('leo.role');
+  const leoDesc = document.querySelector('.leo-sidebar .desc');
+  if(leoDesc) leoDesc.textContent = t('leo.desc');
+
+  // Footer
+  const footerDesc = document.querySelector('.footer-brand p');
+  if(footerDesc) footerDesc.textContent = t('footer.desc');
+  const footerCols = document.querySelectorAll('.footer-col h4');
+  if(footerCols[0]) footerCols[0].textContent = t('footer.products');
+  if(footerCols[1]) footerCols[1].textContent = t('footer.company');
+  if(footerCols[2]) footerCols[2].textContent = t('footer.contact');
+}
+
+// Update conversationFlow dynamically based on language
+function getLocalizedFlow(){
+  // Complete flow definition — some steps are conditionally skipped based on scenario.
+  // skipIf is evaluated against collectedNeeds after the relevant step is answered.
+  // Options may be plain strings OR objects {label, note?, w?, h?} (object options
+  // render a gray sub-label / carry structured size data).
+  // Every MC step gets a localized "Other / 自定义" custom option appended at render
+  // time (see renderMessages) — that is where free text replaces the bottom AI box.
+  return [
+    {id:'scenario',question:t('flow.scenario.q'),field:'scenario',options:[t('flow.scenario.o1'),t('flow.scenario.o2')]},
+    {id:'screenType',question:t('flow.screenType.q'),field:'screenType',options:[t('flow.screenType.o1'),t('flow.screenType.o2'),t('flow.screenType.o3')]},
+    {id:'installMethod',question:t('flow.installMethod.q'),field:'installMethod',options:[t('flow.installMethod.o1'),t('flow.installMethod.o2')],skipIf:function(){return isRentalScenario();}},
+    // Screen size: standard presets as buttons; the last "custom" option opens the
+    // W×H input (customAction) — keeps the original free-size box, button-primary.
+    {id:'screenSize',question:t('flow.screenSize.q'),field:'screenSize',
+      options:[
+        {label:'2.0m × 1.5m', w:2, h:1.5},
+        {label:'3.0m × 2.0m', w:3, h:2},
+        {label:'4.0m × 3.0m', w:4, h:3},
+        {label:'5.0m × 3.0m', w:5, h:3},
+        {label:'6.0m × 4.0m', w:6, h:4},
+        {label:'8.0m × 4.0m', w:8, h:4},
+        {label:'10.0m × 5.0m', w:10, h:5},
+      ],
+      customAction:'showScreenSizeInput', customLabel:t('flow.screenSize.custom')},
+    {id:'controlSystem',question:t('flow.controlSystem.q'),field:'controlSystem',options:[
+      {label:t('flow.controlSystem.o1'), brand:'诺瓦 Novastar', note:t('flow.controlSystem.o1note')},
+      {label:t('flow.controlSystem.o2'), brand:'灰度 Huidu', note:t('flow.controlSystem.o2note')},
+      {label:t('flow.controlSystem.o3'), brand:'卡莱特 Colorlight', note:t('flow.controlSystem.o3note')},
+    ]},
+    {id:'connectionType',question:t('flow.connection.q'),field:'connectionType',options:[
+      {label:t('flow.connection.o1'), note:t('flow.connection.o1note'), kind:'hard'},
+      {label:t('flow.connection.o2'), note:t('flow.connection.o2note'), kind:'soft'},
+    ]},
+    {id:'viewingDistance',question:t('flow.viewingDistance.q'),field:'viewingDistance',options:[t('flow.viewingDistance.o1'),t('flow.viewingDistance.o2'),t('flow.viewingDistance.o3'),t('flow.viewingDistance.o4'),t('flow.viewingDistance.o5')],skipIf:function(){return isOutdoorBillboard();}},
+    {id:'contact',question:t('flow.contact.q'),field:'contact',isContact:true},
+  ];
+}
+
+// Scenario helpers — used by skipIf conditions
+function isRentalScenario(){
+  var s = (collectedNeeds.scenario || '').toLowerCase();
+  var t = (collectedNeeds.screenType || '').toLowerCase();
+  return /rental|租赁|舞台|演出|活动|event|concert|stage|festival|touring|roadshow/i.test(s+t);
+}
+function isOutdoorBillboard(){
+  var s = (collectedNeeds.scenario || '').toLowerCase();
+  var t = (collectedNeeds.screenType || '').toLowerCase();
+  return /outdoor|户外|室外|广告|billboard/i.test(s+t) && !/rental|租赁|舞台|演出|活动|event/i.test(s+t);
+}
+
+// Return only the steps that should be shown given the current collected needs.
+function getActiveFlow(){
+  var all = getLocalizedFlow();
+  return all.filter(function(step){
+    if(typeof step.skipIf === 'function') return !step.skipIf();
+    return true;
+  });
+}
+
+// Find the next non-skipped step index in the active flow.
+function getNextActiveStepIdx(currentActiveIdx){
+  return currentActiveIdx + 1;  // already filtered by getActiveFlow
+}
+
+// ==================== AI CHAT ENGINE ====================
+
+function sendMessage(){
+  if(isAIProcessing) return;
+  const input = document.getElementById('chatTextInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  input.focus();
+
+  addUserMessage(text);
+
+  // If API not configured, fall back to classic option-based flow
+  if(!AI_CONFIG.enabled){
+    handleFallbackFlow(text);
+    return;
+  }
+
+  // AI flow
+  isAIProcessing = true;
+  setInputEnabled(false);
+  showTyping();
+
+  const messages = buildAPIMessages(text);
+  apiMessages.push({role:'user',content:text});
+
+  let streamingBubble = null;
+  callQwenAPI(messages, (chunk, fullText) => {
+    if(!streamingBubble){
+      hideTyping();
+      streamingBubble = createStreamingBubble();
+    }
+    updateStreamingBubble(streamingBubble, fullText);
+  }).then(fullText => {
+    hideTyping();
+    apiMessages.push({role:'assistant',content:fullText});
+    // Store the display-clean version (marker stripped) so re-renders never show it.
+    const cleanFull = fullText.replace(/\[COLLECTION_COMPLETE\]/g, '').trim();
+    chatMessages.push({role:'bot',content: cleanFull});
+    processAIResponse(fullText, streamingBubble);
+    isAIProcessing = false;
+    setInputEnabled(true);
+    document.getElementById('chatTextInput').focus();
+  }).catch(err => {
+    console.error('Qwen API error:', err);
+    hideTyping();
+    if(streamingBubble) streamingBubble.remove();
+    addBotMessage("I'm sorry, I'm having trouble connecting to my brain right now. Let me switch to our standard consultation process instead. 😊");
+    fallbackToClassicFlow();
+    isAIProcessing = false;
+    setInputEnabled(true);
+  });
+}
+
+function setInputEnabled(enabled){
+  const input = document.getElementById('chatTextInput');
+  const btn = document.getElementById('chatSendBtn');
+  if(input) input.disabled = !enabled;
+  if(btn) btn.disabled = !enabled;
+  if(!enabled){
+    if(input) input.placeholder = 'Leo is typing...';
+  } else {
+    if(input) input.placeholder = t('chat.inputPlaceholder') || 'If you have any other idea, please key in below.';
+  }
+}
+
+function buildAPIMessages(userMessage){
+  const msgs = [{role:'system',content:SYSTEM_PROMPT}];
+
+  // Inject collected info context
+  const ctx = buildCollectedContext();
+  if(ctx){
+    msgs.push({role:'system',content:ctx});
+  }
+
+  // Add conversation history (last 20 messages to manage tokens)
+  const recent = apiMessages.slice(-20);
+  msgs.push(...recent);
+
+  // Add current user message
+  msgs.push({role:'user',content:userMessage});
+
+  return msgs;
+}
+
+function buildCollectedContext(){
+  const parts = [];
+  if(collectedNeeds.scenario) parts.push(`- Usage scenario: ${collectedNeeds.scenario}`);
+  if(collectedNeeds.installMethod) parts.push(`- Installation method: ${collectedNeeds.installMethod}`);
+  if(collectedNeeds.screenSize) parts.push(`- Screen size: ${collectedNeeds.screenSize.display}`);
+  if(collectedNeeds.viewingDistance) parts.push(`- Viewing distance: ${collectedNeeds.viewingDistance}`);
+  if(collectedNeeds.name) parts.push(`- Customer name: ${collectedNeeds.name}`);
+  if(collectedNeeds.email) parts.push(`- Email: ${collectedNeeds.email}`);
+  if(collectedNeeds.phone) parts.push(`- Phone: ${collectedNeeds.phone}`);
+  if(collectedNeeds.company) parts.push(`- Company: ${collectedNeeds.company}`);
+
+  if(parts.length === 0) return null;
+
+  const remaining = [];
+  if(!collectedNeeds.scenario) remaining.push('scenario (indoor/outdoor)');
+  if(!collectedNeeds.installMethod) remaining.push('install method (fixed/floor-standing)');
+  if(!collectedNeeds.screenSize) remaining.push('screen size (width × height in meters)');
+  if(!collectedNeeds.viewingDistance) remaining.push('viewing distance');
+  if(!collectedNeeds.name) remaining.push('customer name');
+  if(!collectedNeeds.email) remaining.push('email');
+  if(!collectedNeeds.phone) remaining.push('phone number');
+
+  return `Information ALREADY collected from this customer (DO NOT ask about these again):
+${parts.join('\n')}
+
+Still NEED to collect: ${remaining.join(', ') || 'ALL COLLECTED — ask for confirmation and add [COLLECTION_COMPLETE]'}`;
+}
+
+async function callQwenAPI(messages, onChunk){
+  const headers = {'Content-Type':'application/json'};
+  // Only send the auth header when calling DashScope directly (key present in config).
+  // In proxy mode (key empty), the Cloudflare Function injects the key server-side.
+  if(AI_CONFIG.apiKey) headers['Authorization'] = `Bearer ${AI_CONFIG.apiKey}`;
+
+  const response = await fetch(AI_CONFIG.endpoint, {
+    method:'POST',
+    headers:headers,
+    body:JSON.stringify({
+      model:AI_CONFIG.model,
+      messages:messages,
+      stream:true,
+      temperature:0.7,
+      max_tokens:800,
+    }),
+    signal:AbortSignal.timeout(30000),
+  });
+
+  if(!response.ok){
+    const errText = await response.text();
+    throw new Error(`API ${response.status}: ${errText.substring(0,200)}`);
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let fullText = '';
+  let buffer = '';
+
+  while(true){
+    const {done, value} = await reader.read();
+    if(done) break;
+
+    buffer += decoder.decode(value, {stream:true});
+    const lines = buffer.split('\n');
+    buffer = lines.pop() || '';
+
+    for(const line of lines){
+      const trimmed = line.trim();
+      if(!trimmed || !trimmed.startsWith('data: ')) continue;
+      const data = trimmed.slice(6);
+      if(data === '[DONE]') continue;
+
+      try{
+        const parsed = JSON.parse(data);
+        const content = parsed.choices?.[0]?.delta?.content;
+        if(content){
+          fullText += content;
+          if(onChunk) onChunk(content, fullText);
+        }
+      }catch(e){/* skip unparseable chunks */}
+    }
+  }
+
+  return fullText;
+}
+
+function createStreamingBubble(){
+  const container = document.getElementById('chatMessages');
+  const typing = document.getElementById('typingIndicator');
+  if(typing) typing.remove();
+
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.style.animation = 'msgIn 0.3s ease-out both';
+  div.innerHTML = `<div class="chat-msg-bot-avatar"><img src="leo.jpg" alt="Leo"></div><div class="chat-msg-bubble" id="streamingBubble"></div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return document.getElementById('streamingBubble');
+}
+
+function updateStreamingBubble(bubble, text){
+  bubble.innerHTML = text.replace(/\n/g,'<br>');
+  const container = document.getElementById('chatMessages');
+  container.scrollTop = container.scrollHeight;
+}
+
+function processAIResponse(fullText, streamingBubble){
+  // Check for completion marker
+  if(fullText.includes('[COLLECTION_COMPLETE]')){
+    // Clean the marker from display text
+    const cleanText = fullText.replace(/\[COLLECTION_COMPLETE\]/g,'').trim();
+    if(streamingBubble){
+      streamingBubble.innerHTML = cleanText.replace(/\n/g,'<br>');
+    }
+
+    // Extract structured data
+    extractStructuredData().then(() => {
+      updateProgress();
+      setTimeout(() => {
+        showSummary();
+      }, 1500);
+    });
+  } else {
+    // Finalize the streaming bubble into a normal bot message
+    if(streamingBubble){
+      // Already rendered, just keep it
+      const container = document.getElementById('chatMessages');
+      container.scrollTop = container.scrollHeight;
+    }
+    updateProgress();
+  }
+}
+
+async function extractStructuredData(){
+  const extractionMsg = {
+    role:'user',
+    content:`Based on our entire conversation above, extract the following customer information as a clean JSON object. Only include fields that were actually discussed. Use null for missing fields.
+
+{
+  "scenario": "Indoor" or "Outdoor" or null,
+  "installMethod": "Fixed" or "Floor-standing" or null,
+  "screenSize": {"width": number_in_meters, "height": number_in_meters} or null,
+  "viewingDistance": "very-close" or "close" or "medium" or "far" or "very-far" or null,
+  "name": string or null,
+  "email": string or null,
+  "phone": string or null,
+  "company": string or null
+}
+
+Reply with ONLY the JSON object, no markdown, no other text.`
+  };
+
+  const messages = [
+    {role:'system',content:'You are a data extraction assistant. Reply ONLY with valid JSON. No markdown, no explanation.'},
+    ...apiMessages.slice(-30),
+    extractionMsg,
+  ];
+
+  try{
+    const response = await callQwenAPI(messages, null);
+    // Extract JSON from response
+    const jsonMatch = response.match(/\{[\s\S]*\}/);
+    if(jsonMatch){
+      const data = JSON.parse(jsonMatch[0]);
+      if(data.scenario) collectedNeeds.scenario = data.scenario;
+      if(data.installMethod) collectedNeeds.installMethod = data.installMethod;
+      if(data.screenSize && data.screenSize.width && data.screenSize.height){
+        const w = snapSize(data.screenSize.width);
+        const h = snapSize(data.screenSize.height);
+        collectedNeeds.screenSize = {width:w, height:h, display:formatSize(w,h)};
+      }
+      if(data.viewingDistance) collectedNeeds.viewingDistance = data.viewingDistance;
+      if(data.name) collectedNeeds.name = data.name;
+      if(data.email) collectedNeeds.email = data.email;
+      if(data.phone) collectedNeeds.phone = data.phone;
+      if(data.company) collectedNeeds.company = data.company;
+    }
+  }catch(e){
+    console.error('Failed to extract structured data:', e);
+  }
+}
+
+// Fallback: when API is not available, continue with option-based flow
+// In hybrid mode the input bar stays visible so the user can retry AI later.
+let fallbackActive = false;
+function fallbackToClassicFlow(){
+  fallbackActive = true;
+  currentStep = 0;
+  collectedNeeds = {};
+  chatMessages = [];
+  document.getElementById('chatMessages').innerHTML = '';
+  // Keep the input bar visible — hybrid mode always has free-text available
+  const flow = getActiveFlow();
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    addBotMessage(LEO_GREETING[currentLang] || LEO_GREETING.en);
+    addBotMessage(flow[0].question, flow[0].options, flow[0].id);
+    updateProgress();
+  },800);
+}
+
+function handleFallbackFlow(userText){
+  // In classic flow, we check if user input matches any option
+  const flow = getActiveFlow();
+  if(currentStep >= flow.length) return;
+
+  const step = flow[currentStep];
+  if(step.isCustom){
+    // Custom input step - just record the value
+    collectedNeeds[step.field] = userText;
+    advanceConversation();
+    return;
+  }
+  if(step.isContact){
+    // Contact step - try to parse contact info
+    collectedNeeds[step.field] = userText;
+    advanceConversation();
+    return;
+  }
+  // Option step - find best match
+  if(step.options){
+    const lower = userText.toLowerCase();
+    const match = step.options.find(o => o.toLowerCase().includes(lower) || lower.includes(o.toLowerCase().split(' ')[0]));
+    if(match){
+      addUserMessage(match);
+      collectedNeeds[step.field] = match;
+      advanceConversation();
+    } else {
+      addBotMessage("I didn't quite catch that. Please pick one of the options below:", step.options, step.id);
+    }
+  }
+}
+
+// ==================== START ====================
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
