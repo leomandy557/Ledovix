@@ -217,6 +217,7 @@ async function sendResendEmail({ needs, quoteText, quote, attachment, env }) {
 // POST a clean lead object to a generic JSON webhook (backup channel).
 async function sendBackup(url, { needs, quoteText, quote, attachment }) {
   const n = needs || {};
+  const notes = getProjectNotes(n);
   const body = {
     source: 'LEDOVIX website',
     receivedAt: new Date().toISOString(),
@@ -234,6 +235,7 @@ async function sendBackup(url, { needs, quoteText, quote, attachment }) {
       controlSystem: fmtVal(n.controlSystem),
       connectionType: fmtVal(n.connectionType),
       viewingDistance: fmtVal(n.viewingDistance),
+      ...(notes.length ? { projectNotes: notes } : {}),
     },
     quote: {
       total: quote && quote.total,
@@ -271,6 +273,13 @@ function fmtVal(v) {
   return String(v);
 }
 
+function getProjectNotes(needs) {
+  return Array.isArray(needs.projectNotes)
+    ? needs.projectNotes.slice(0, 8).filter((text) => typeof text === 'string')
+      .map((text) => text.trim().slice(0, 500)).filter(Boolean)
+    : [];
+}
+
 function buildText(needs, quoteText, quote, attachment) {
   const n = needs || {};
   const L = [];
@@ -287,6 +296,12 @@ function buildText(needs, quoteText, quote, attachment) {
     if (n[k]) L.push('  ' + k + ' : ' + fmtVal(n[k]));
   });
   L.push('');
+  const notes = getProjectNotes(n);
+  if (notes.length) {
+    L.push('Original project notes:');
+    notes.forEach((text) => L.push('  - ' + text));
+    L.push('');
+  }
   if (quote && (quote.total !== undefined || quote.usd !== undefined)) {
     L.push('Quote totals:');
     if (quote.total !== undefined) L.push('  RMB : ¥' + Math.round(quote.total));
@@ -343,6 +358,10 @@ function buildHtml(needs, quoteText, quote, attachment) {
         (quote.usd !== undefined ? ' / $' + Math.round(quote.usd) + ' USD' : '') +
         '</p>'
       : '';
+  const notes = getProjectNotes(n);
+  const projectNotes = notes.length
+    ? '<h3>Original project notes</h3><ul>' + notes.map((text) => '<li>' + esc(text) + '</li>').join('') + '</ul>'
+    : '';
   const quoteBlock = (quoteText || '')
     .split('\n')
     .map(function (line) {
@@ -360,6 +379,7 @@ function buildHtml(needs, quoteText, quote, attachment) {
     '<table style="border-collapse:collapse;font-size:14px;">' +
     contactRows +
     '</table>' +
+    projectNotes +
     totals +
     attNote +
     '<h3 style="color:#0a4d8c;">Quote</h3>' +

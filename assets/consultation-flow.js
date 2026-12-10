@@ -1,4 +1,56 @@
 const translations = {
+  zh: {
+    'chat.step': '第 {step}/{total} 步',
+    'summary.title': '项目需求已收集',
+    'summary.labels.scenario': '使用场景',
+    'summary.labels.installMethod': '安装方式',
+    'summary.labels.screenSize': '屏幕尺寸',
+    'summary.labels.controlSystem': '控制系统',
+    'summary.labels.connectionType': '接线方式',
+    'summary.labels.viewingDistance': '观看距离',
+    'summary.reset': '开始新的咨询',
+    'contact.name': '姓名 *', 'contact.email': '邮箱 *',
+    'contact.phone': '电话号码 *', 'contact.company': '公司名称（可选）',
+    'contact.submit': '提交报价申请',
+    'contact.errors.name': '请输入姓名。',
+    'contact.errors.emailInvalid': '请输入有效的邮箱地址。',
+    'contact.errors.phoneInvalid': '请输入有效的电话号码。',
+    'flow.scenario.q': '这块显示屏会用在室内还是户外？',
+    'flow.scenario.o1': '🏢 室内', 'flow.scenario.o2': '🌤️ 户外',
+    'flow.screenType.q': '你想做哪种类型的 LED 显示屏？',
+    'flow.screenType.o1': '📺 固定安装（壁挂或嵌入）',
+    'flow.screenType.o2': '🎪 租赁或舞台屏（经常拆装）',
+    'flow.screenType.o3': '🏟️ 户外广告屏或大型标牌',
+    'flow.installMethod.q': '你打算怎么安装这块显示屏？',
+    'flow.installMethod.o1': '🔩 固定安装（壁挂或嵌入）',
+    'flow.installMethod.o2': '🦶 落地安装（移动支架或地面支撑）',
+    'flow.screenSize.q': '你需要多大的显示屏？可以选常用尺寸，也可以输入宽和高。',
+    'flow.screenSize.width': '宽度（米）',
+    'flow.screenSize.height': '高度（米）',
+    'flow.screenSize.snap': '按标准箱体取整后为 {size}',
+    'flow.screenSize.custom': '✏️ 自定义尺寸',
+    'flow.controlSystem.q': '你偏好哪一种控制系统？',
+    'flow.controlSystem.o1': '诺瓦 Novastar',
+    'flow.controlSystem.o2': '灰度 Huidu',
+    'flow.controlSystem.o3': '卡莱特 Colorlight',
+    'flow.controlSystem.o1note': '产品线较全，常用于小间距和租赁项目',
+    'flow.controlSystem.o2note': '常用于固定安装和标牌，较经济',
+    'flow.controlSystem.o3note': '常用于租赁演出和视频处理',
+    'flow.connection.q': '你希望用硬连接，还是软连接？',
+    'flow.connection.o1': '🔗 硬连接',
+    'flow.connection.o1note': '结构稳定，适合固定安装',
+    'flow.connection.o2': '🔌 软连接（模块化）',
+    'flow.connection.o2note': '拆换灵活，适合租赁和舞台',
+    'flow.viewingDistance.q': '观众通常离屏幕多远？',
+    'flow.viewingDistance.o1': '🔍 很近（不到 2 米）· P1.2–P1.8',
+    'flow.viewingDistance.o2': '📏 较近（2–5 米）· P1.8–P2.5',
+    'flow.viewingDistance.o3': '🪟 中等（5–10 米）· P2.5–P4',
+    'flow.viewingDistance.o4': '🔭 较远（10–20 米）· P5–P8',
+    'flow.viewingDistance.o5': '🏟️ 很远（20 米及以上）· P10+',
+    'flow.customOption': '✍️ 其他（自己填写）',
+    'flow.customPlaceholder': '请输入你的答案…',
+    'flow.contact.q': '项目需求已记下。你方便留下联系方式，让 Leo 审核报价后联系你吗？',
+  },
   en: {
     'summary.title':'Needs Collected','summary.sub':'Requirements collected successfully',
     'summary.labels.scenario':'Usage Scenario','summary.labels.installMethod':'Installation Method',
@@ -195,6 +247,7 @@ const translations = {
 
 
 const LEO_GREETING = {
+  zh: '你好，我是 Leo 的助手。我会一步一步了解你的显示屏需求，让 Leo 审核后为你准备报价。',
   en:"Hi there! 👋 I'm Leo, your LED display consultant at LEDOVIX. I'll help you choose the right screen — size, pixel pitch, installation — and put together a quick quote.",
   es:"¡Hola! 👋 Soy Leo, tu consultor de pantallas LED en LEDOVIX. Te ayudo a elegir la pantalla ideal y a preparar una cotización rápida.",
   pt:"Olá! 👋 Sou o Leo, seu consultor de telas LED na LEDOVIX. Ajudo você a escolher a tela ideal e a preparar um orçamento rápido.",
@@ -265,4 +318,81 @@ function isRentalScenario(needs) {
 function isOutdoorBillboard(needs) {
   return /outdoor|户外|室外|广告|billboard/i.test([needs.scenario, needs.screenType].join(' ')) &&
     !isRentalScenario(needs);
+}
+
+// Recognize what the visitor explicitly answered for the current step.
+// Ambiguous descriptions stay in the conversation and lead back to that same question.
+const choiceAliases = {
+  scenario: [
+    /\bindoor(s)?\b|\binterior\b|en intérieur|室内|戶內|户内/i,
+    /\boutdoor(s)?\b|open[ -]air|\bexterior\b|ao ar livre|extérieur|户外|戶外|室外|露天/i,
+  ],
+  screenType: [
+    /\bfixed\b|\bfij[oa]\b|\bfix[oa]\b|\bfixe\b|permanent|固定/i,
+    /\brental\b|\bstaging\b|alquiler|locação|location|租赁|租賃|舞台|演出/i,
+    /\bbillboard\b|large signage|panel publicitario|panneau publicitaire|广告屏|廣告屏|大型标牌/i,
+  ],
+  installMethod: [
+    /\bfixed\b|wall[ -]mount|wall hanging|mural|encastr|parede|壁挂|挂墙|固定安装|嵌入/i,
+    /floor[ -]standing|ground support|mobile stand|soporte móvil|chão|autoportant|落地|移动支架/i,
+  ],
+  controlSystem: [/nova\s*star|诺瓦|諾瓦/i, /hui\s*du|灰度/i, /color\s*light|卡莱特|卡萊特/i],
+  connectionType: [/hard[ -]wired|rígida|filaire|硬连接|硬連接/i, /\bsoft\b|modular|souple|软连接|軟連接/i],
+};
+
+const normalizeLabel = (text) => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const toNumber = (text) => Number(text.replace(',', '.'));
+
+export function isAdviceQuestion(text) {
+  return /[?？]\s*$|^(?:(?:what|how|why|which|can you|could you|is it|do i|does it)\b|[¿¡]|(?:请问|請問|什么是|什麼是|为什么|為什麼|能不能|能否|怎么算|怎麼算|怎么选|怎麼選|多少钱)|(?:qué|cómo|qual|quanto|pourquoi|comment|combien)\b)/iu.test(text.trim());
+}
+
+export function readTypedAnswer(text, step) {
+  const normalized = text.normalize('NFKC');
+  const label = normalizeLabel(text);
+  const selected = step.options.findIndex((item) => normalizeLabel(optionLabel(item)) === label);
+  if (selected !== -1) return { selected };
+
+  if (step.id === 'screenSize') {
+    const pair = normalized.match(/(\d+(?:[.,]\d+)?)\s*(?:m\b|米)?\s*(?:[x×*]|\bby\b)\s*(\d+(?:[.,]\d+)?)(?![\d.,]|\s*(?:mm|cm|ft|feet|inch|inches|pixels?\b|px\b|像素|厘米|毫米|英尺))/i) ??
+      normalized.match(/宽(?:度)?\s*(\d+(?:[.,]\d+)?)\s*(?:m\b|米)?\s*[,，、]?\s*高(?:度)?\s*(\d+(?:[.,]\d+)?)(?![\d.,]|\s*(?:mm|cm|ft|feet|inch|inches|pixels?\b|px\b|像素|厘米|毫米|英尺))/i);
+    if (!pair) return null;
+    const width = toNumber(pair[1]);
+    const height = toNumber(pair[2]);
+    if (!(width > 0 && height > 0 && Number.isFinite(width) && Number.isFinite(height))) return null;
+    return { value: { width: snapSize(width), height: snapSize(height), display: formatSize(snapSize(width), snapSize(height)) } };
+  }
+
+  if (step.id === 'viewingDistance') {
+    const ranges = ['2-5', '5-10', '10-20'];
+    const range = normalized.match(/(\d+)\s*[-–—~至到]\s*(\d+)/u);
+    if (range) {
+      const index = ranges.indexOf(`${range[1]}-${range[2]}`);
+      return index === -1 ? null : { selected: index + 1 };
+    }
+    if (/(?:under|less than|不到|小于|少于)\s*2\s*(?:m\b|米)|^\s*<\s*2/.test(normalized.toLowerCase())) return { selected: 0 };
+    const meters = normalized.match(/(?:^|\D)(\d+(?:[.,]\d+)?)\s*(?:m\b|meters?\b|metres?\b|metros?\b|米)(?!\s*[²2])/i) ??
+      normalized.match(/^\s*(\d+(?:[.,]\d+)?)\s*$/);
+    if (meters && Number.isFinite(toNumber(meters[1])) && toNumber(meters[1]) > 0) {
+      // Keep the actual distance for review instead of replacing it with a range label.
+      return { value: `${toNumber(meters[1])} m` };
+    }
+  }
+
+  if (/\b(?:not|unsure|undecided)\b|不确定|不確定|不在|不是|还没定|尚未/.test(normalized.toLowerCase())) return null;
+  const matches = (choiceAliases[step.id] ?? []).map((pattern, index) => pattern.test(normalized) ? index : -1)
+    .filter((index) => index >= 0);
+  return matches.length === 1 ? { selected: matches[0] } : null;
+}
+
+export function firstAdviceSentence(text, language) {
+  const plain = text.replace(/\*\*|__/g, '').replace(/^\s*(?:[-*•]|\d+[.)])\s+/gm, '').trim();
+  const sentences = new Intl.Segmenter(language, { granularity: 'sentence' }).segment(plain);
+  for (const { segment } of sentences) {
+    const statement = segment.trim();
+    if (statement.length >= 10 && statement.length <= 280 && !/[?？:：\n]/.test(statement) && !isAdviceQuestion(statement)) {
+      return statement;
+    }
+  }
+  return '';
 }

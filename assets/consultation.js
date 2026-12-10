@@ -1,15 +1,33 @@
-import { LEO_GREETING, formatSize, getFlow, optionLabel, snapSize, translate } from './consultation-flow.js';
+import {
+  LEO_GREETING, firstAdviceSentence, formatSize, getFlow, isAdviceQuestion, optionLabel, readTypedAnswer, snapSize, translate,
+} from './consultation-flow.js';
 
 const labels = {
+  zh: {
+    headline: '聊聊你的 LED 显示屏项目', request: '申请报价',
+    subtitle: '项目咨询 · 由 Leo 审核报价申请', specialist: 'LED 显示屏顾问', assistant: 'Leo 的助手',
+    earlier: '更早的消息', replay: '重播动画', ask: '描述你的项目，或输入这一步的答案…',
+    continue: '继续', cancel: '返回选项', retry: '重新提交',
+    screenType: '屏幕类型', noted: '记下了：{detail}。', contactNoted: '联系方式已记下。',
+    checking: '我来确认一下。', contextNoted: '收到，我先记下这个需求。',
+    aiError: '这个细节可以请 Leo 帮你确认。',
+    sending: '正在为 Leo 准备你的报价申请…', sent: '你的申请已提交审核。',
+    backup: '申请已保存，邮件尚待投递。',
+    failed: '申请发送失败。你的信息还在这里，可以重试。',
+    uncertain: '暂时无法确认是否送达，请先联系 leo@ledovix.com 核实。',
+    complete: '谢谢。Leo 会审核项目需求后与你联系。',
+    fields: ['姓名', '邮箱', '电话', '公司'], you: '你',
+    stadium: '收到，你想做球场屏。球场在室内还是户外？',
+  },
   en: {
-    headline: 'Let’s talk about your LED project.', request: 'Request a quote',
+    headline: 'Let’s talk about your LED project.', request: 'Request a quote', assistant: 'Leo’s assistant',
     subtitle: 'Project planner · Leo reviews quote requests', specialist: 'LED display specialist',
-    earlier: 'Earlier messages', replay: 'Replay animation', ask: 'Ask Leo’s assistant a question…',
+    earlier: 'Earlier messages', replay: 'Replay animation', ask: 'Describe your project or type your answer…', contextNoted: 'Got it. I’ve noted that for your project.',
     continue: 'Continue', cancel: 'Back to choices', retry: 'Try sending again',
     screenType: 'Display type', noted: '{detail} noted.', contactNoted: 'Contact details noted.',
     checking: 'Let me check that.', aiError: 'I couldn’t get an answer right now. You can continue your quote request below.',
-    sending: 'Preparing your quote request for Leo…', sent: 'Your request was sent to Leo for review.',
-    backup: 'Your request was saved for Leo. Email delivery is pending.',
+    sending: 'Preparing your quote request for Leo…', sent: 'Your request was sent for review.',
+    backup: 'Your request was saved for review. Email delivery is pending.',
     failed: 'We couldn’t send your request. Your details are still here. You can try again.',
     uncertain: 'We couldn’t verify delivery. Please contact Leo at leo@ledovix.com before sending again.',
     complete: 'Thank you. Leo will review your project details and follow up with a quote.',
@@ -18,12 +36,12 @@ const labels = {
   es: {
     headline: 'Hablemos de tu proyecto LED.', request: 'Solicitar cotización',
     subtitle: 'Planificador de proyectos · Leo revisa las solicitudes', specialist: 'Especialista en pantallas LED',
-    earlier: 'Mensajes anteriores', replay: 'Repetir animación', ask: 'Pregunta al asistente de Leo…',
+    earlier: 'Mensajes anteriores', replay: 'Repetir animación', ask: 'Describe tu proyecto o escribe tu respuesta…', contextNoted: 'Entendido. Lo he anotado para tu proyecto.',
     continue: 'Continuar', cancel: 'Volver a las opciones', retry: 'Volver a enviar',
     screenType: 'Tipo de pantalla', noted: 'Anotado: {detail}.', contactNoted: 'Datos de contacto anotados.',
     checking: 'Déjame comprobarlo.', aiError: 'No pude obtener una respuesta. Puedes continuar tu solicitud abajo.',
-    sending: 'Preparando tu solicitud para Leo…', sent: 'Tu solicitud fue enviada a Leo para su revisión.',
-    backup: 'Tu solicitud fue guardada para Leo. El correo está pendiente.',
+    sending: 'Preparando tu solicitud para Leo…', sent: 'Tu solicitud fue enviada para su revisión.',
+    backup: 'Tu solicitud fue guardada para su revisión. El correo está pendiente.',
     failed: 'No pudimos enviar tu solicitud. Tus datos siguen aquí. Puedes intentarlo de nuevo.',
     uncertain: 'No pudimos confirmar la entrega. Contacta con Leo en leo@ledovix.com antes de volver a enviar.',
     complete: 'Gracias. Leo revisará los datos de tu proyecto y te enviará una cotización.',
@@ -32,12 +50,12 @@ const labels = {
   pt: {
     headline: 'Vamos conversar sobre seu projeto LED.', request: 'Solicitar orçamento',
     subtitle: 'Planejador de projetos · Leo revisa as solicitações', specialist: 'Especialista em painéis LED',
-    earlier: 'Mensagens anteriores', replay: 'Repetir animação', ask: 'Pergunte ao assistente do Leo…',
+    earlier: 'Mensagens anteriores', replay: 'Repetir animação', ask: 'Descreva seu projeto ou digite sua resposta…', contextNoted: 'Entendi. Anotei esse detalhe para seu projeto.',
     continue: 'Continuar', cancel: 'Voltar às opções', retry: 'Tentar enviar novamente',
     screenType: 'Tipo de painel', noted: 'Anotado: {detail}.', contactNoted: 'Dados de contato anotados.',
     checking: 'Deixe-me verificar.', aiError: 'Não consegui obter uma resposta agora. Você pode continuar sua solicitação abaixo.',
-    sending: 'Preparando sua solicitação para o Leo…', sent: 'Sua solicitação foi enviada ao Leo para revisão.',
-    backup: 'Sua solicitação foi salva para o Leo. O envio por e-mail está pendente.',
+    sending: 'Preparando sua solicitação para o Leo…', sent: 'Sua solicitação foi enviada para revisão.',
+    backup: 'Sua solicitação foi salva para revisão. O envio por e-mail está pendente.',
     failed: 'Não foi possível enviar sua solicitação. Seus dados continuam aqui. Tente novamente.',
     uncertain: 'Não confirmamos a entrega. Entre em contato com o Leo em leo@ledovix.com antes de reenviar.',
     complete: 'Obrigado. O Leo revisará os dados do seu projeto e retornará com um orçamento.',
@@ -46,12 +64,12 @@ const labels = {
   fr: {
     headline: 'Parlons de votre projet LED.', request: 'Demander un devis',
     subtitle: 'Planificateur de projet · Leo examine les demandes', specialist: 'Spécialiste des écrans LED',
-    earlier: 'Messages précédents', replay: 'Rejouer l’animation', ask: 'Posez une question à l’assistant de Leo…',
+    earlier: 'Messages précédents', replay: 'Rejouer l’animation', ask: 'Décrivez votre projet ou saisissez votre réponse…', contextNoted: 'Compris. J’ai noté ce détail pour votre projet.',
     continue: 'Continuer', cancel: 'Retour aux choix', retry: 'Réessayer l’envoi',
     screenType: 'Type d’écran', noted: 'Noté : {detail}.', contactNoted: 'Coordonnées notées.',
     checking: 'Un instant, je vérifie.', aiError: 'Je n’ai pas obtenu de réponse. Vous pouvez continuer votre demande ci-dessous.',
-    sending: 'Préparation de votre demande pour Leo…', sent: 'Votre demande a été envoyée à Leo pour examen.',
-    backup: 'Votre demande a été enregistrée pour Leo. Le courriel est en attente.',
+    sending: 'Préparation de votre demande pour Leo…', sent: 'Votre demande a été envoyée pour examen.',
+    backup: 'Votre demande a été enregistrée pour examen. Le courriel est en attente.',
     failed: 'Votre demande n’a pas pu être envoyée. Vos données sont conservées ici. Vous pouvez réessayer.',
     uncertain: 'L’envoi n’a pas pu être confirmé. Contactez Leo à leo@ledovix.com avant de renvoyer la demande.',
     complete: 'Merci. Leo examinera les détails de votre projet et vous transmettra un devis.',
@@ -66,7 +84,7 @@ const contactFields = [
   { name: 'company', type: 'text', autocomplete: 'organization', maxLength: 150, required: false },
 ];
 const projectFields = ['scenario', 'screenType', 'installMethod', 'screenSize', 'controlSystem', 'connectionType', 'viewingDistance'];
-const languageNames = { en: 'English', es: 'Spanish', pt: 'Portuguese', fr: 'French' };
+const languageNames = { en: 'English', es: 'Spanish', pt: 'Portuguese', fr: 'French', zh: 'Simplified Chinese' };
 
 async function askAssistant(messages, maxTokens = 360) {
   const response = await fetch('/api/chat', {
@@ -114,7 +132,7 @@ export function initConsultation(root, motion) {
   let outgoing;
 
   const t = (key, params) => translate(language, key, params);
-  const ui = (key) => labels[language][key] ?? t(key);
+  const ui = (key) => labels[language][key] ?? labels.en[key] ?? t(key);
   const currentFlow = () => getFlow(language, needs);
   const currentStep = () => currentFlow()[activeIndex];
   const getStep = (id) => getFlow(language).find((step) => step.id === id);
@@ -125,7 +143,7 @@ export function initConsultation(root, motion) {
     const bubble = document.createElement('p');
     bubble.className = 'll-message';
     bubble.dataset.speaker = speaker;
-    bubble.setAttribute('aria-label', speaker === 'you' ? ui('you') : 'Leo’s assistant');
+    bubble.setAttribute('aria-label', speaker === 'you' ? ui('you') : ui('assistant'));
     bubble.textContent = localize ? localize() : value;
     messages.push({ bubble, speaker, value, localize, privateContact, language });
     if (log.children.length >= 5) {
@@ -198,13 +216,7 @@ export function initConsultation(root, motion) {
         note.textContent = option.note;
         choice.append(note);
       }
-      choice.addEventListener('click', () => {
-        const canonical = getFlow('en', needs)[activeIndex].options[index];
-        const value = canonical.w === undefined ? canonical :
-          { width: canonical.w, height: canonical.h, display: canonical.label };
-        selections[step.id] = index;
-        void answer(value, () => optionLabel(getStep(step.id).options[index]));
-      });
+      choice.addEventListener('click', () => void chooseOption(index));
       choices.append(choice);
     });
     const other = button(step.customLabel ?? t('flow.customOption'));
@@ -215,6 +227,15 @@ export function initConsultation(root, motion) {
       focus(intake.querySelector('input'));
     });
     choices.append(other);
+  }
+
+  function chooseOption(index, raw) {
+    const step = currentStep();
+    const choice = getFlow('en', needs)[activeIndex].options[index];
+    const value = choice.w === undefined ? choice :
+      { width: choice.w, height: choice.h, display: choice.label };
+    selections[step.id] = index;
+    return answer(value, () => optionLabel(getStep(step.id).options[index]), raw);
   }
 
   function field(form, config, caption, values) {
@@ -292,7 +313,7 @@ export function initConsultation(root, motion) {
         }
         if (form.reportValidity()) void answer(data);
       } else if (data.answer) {
-        void answer(data.answer);
+        void handleTypedInput(data.answer, true);
       }
     });
     intake.append(form);
@@ -304,7 +325,7 @@ export function initConsultation(root, motion) {
     replay.dataset.available = 'true';
   }
 
-  async function answer(value, localize) {
+  async function answer(value, localize, raw) {
     if (busy || complete) return;
     const step = currentStep();
     const responseMode = mode;
@@ -318,7 +339,7 @@ export function initConsultation(root, motion) {
       addMessage('you', '', { localize: contactText, privateContact: true });
     } else {
       needs[step.field] = value;
-      addMessage('you', valueLabel, { localize });
+      addMessage('you', raw ?? valueLabel, { localize: raw === undefined ? localize : undefined });
     }
     mode = '';
     setBusy(true);
@@ -394,32 +415,79 @@ export function initConsultation(root, motion) {
     }
   }
 
-  async function askQuestion(text) {
+  function detectLanguage(text) {
+    const han = text.match(/\p{Script=Han}/gu);
+    if (language === 'zh' || !han || han.length < 2) return;
+    language = 'zh';
+    select.value = language;
+    updateLanguage();
+  }
+
+  function rememberNote(text) {
+    needs.projectNotes ??= [];
+    if (!needs.projectNotes.includes(text) && needs.projectNotes.length < 8) needs.projectNotes.push(text);
+  }
+
+  function currentPrompt(step, stadium) {
+    return stadium && language === 'zh' ? ui('stadium') : getStep(step.id).question;
+  }
+
+  async function handleTypedInput(text, custom = false) {
     if (busy || complete || !text) return;
+    detectLanguage(text);
+    const step = currentStep();
+    const asking = isAdviceQuestion(text);
+    const recognized = asking ? null : readTypedAnswer(text, step);
+    if (!asking) {
+      rememberNote(text);
+      if (recognized?.selected !== undefined) return chooseOption(recognized.selected, text);
+      if (recognized) return answer(recognized.value, undefined, text);
+      if (custom && step.id !== 'scenario') return answer(text);
+    }
+
+    // Free text and quick replies share the same step. The model answers side questions,
+    // while the application owns the current question and the matching quick replies.
+    const stadium = step.id === 'scenario' && /球[场場]|體育場|体育场/.test(text);
+    mode = '';
     addMessage('you', text);
     setBusy(true);
-    const context = Object.fromEntries(projectFields.filter((key) => needs[key])
-      .map((key) => [key, optionLabel(needs[key])]));
-    const instructions = [
-      'You are the AI assistant of Leo, a senior LED display consultant at LEDOVIX.',
-      `Answer in ${languageNames[language]} with concise, practical LED display advice.`,
-      'The guided questions collect the information for a quote. Do not collect contact details or claim a quote was sent.',
-      'Do not invent prices or specifications. Acknowledge uncertainty and let Leo confirm the recommendation.',
-      `Here are the project details recorded so far: ${JSON.stringify(context)}`,
-    ].join(' ');
-    const transcript = messages.filter((record) => !record.privateContact).slice(-12)
-      .map(({ speaker, bubble }) => ({ role: speaker === 'you' ? 'user' : 'assistant', content: bubble.textContent }));
     try {
-      const [reply] = await Promise.allSettled([
-        askAssistant([{ role: 'system', content: instructions }, ...transcript]),
-        writeNote(ui('checking'), true),
-      ]);
-      if (reply.status === 'fulfilled') addMessage('assistant', reply.value);
-      else addMessage('assistant', '', { localize: () => ui('aiError') });
+      if (asking) {
+        const [result] = await Promise.allSettled([answerSideQuestion(text, step), writeNote(ui('checking'), true)]);
+        const advice = result.status === 'fulfilled' ? firstAdviceSentence(result.value, language) : '';
+        addMessage('assistant', '', { localize: () => `${advice || ui('aiError')}
+${currentPrompt(step, false)}` });
+      } else {
+        await writeNote(ui('contextNoted'), true);
+        addMessage('assistant', '', { localize: () => stadium && language === 'zh' ? currentPrompt(step, true) :
+          `${ui('contextNoted')}
+${currentPrompt(step, false)}` });
+      }
     } finally {
       setBusy(false);
       focus(input);
     }
+  }
+
+  function answerSideQuestion(text, step) {
+    const context = Object.fromEntries(projectFields.filter((key) => needs[key])
+      .map((key) => [key, optionLabel(needs[key])]));
+    const instructions = [
+      'You are the AI assistant of Leo, a senior LED display consultant at LEDOVIX.',
+      `Answer in ${languageNames[language]} with one short factual sentence in plain text.`,
+      'Address only the customer’s specific question. Do not ask a question, list requirements, use Markdown, or guess specifications or prices.',
+      'The website will ask the next intake question itself.',
+    ].join(' ');
+    const request = {
+      currentTopic: step.id,
+      confirmed: context,
+      projectNotes: needs.projectNotes?.slice(-3) ?? [],
+      question: text,
+    };
+    return askAssistant([
+      { role: 'system', content: instructions },
+      { role: 'user', content: JSON.stringify(request) },
+    ], 150);
   }
 
   function updateLanguage() {
@@ -431,7 +499,7 @@ export function initConsultation(root, motion) {
     input.setAttribute('aria-label', ui('ask'));
     for (const record of messages) {
       if (record.localize) record.bubble.textContent = record.localize();
-      if (record.speaker === 'you') record.bubble.setAttribute('aria-label', ui('you'));
+      record.bubble.setAttribute('aria-label', ui(record.speaker === 'you' ? 'you' : 'assistant'));
     }
     const form = intake.querySelector('form');
     renderIntake(form ? Object.fromEntries(new FormData(form)) : {});
@@ -495,7 +563,7 @@ export function initConsultation(root, motion) {
     event.preventDefault();
     const text = input.value.trim();
     input.value = '';
-    void askQuestion(text);
+    void handleTypedInput(text);
   });
   replay.addEventListener('click', async () => {
     if (busy || !lastNote) return;
